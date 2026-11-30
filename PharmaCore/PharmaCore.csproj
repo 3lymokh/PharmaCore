@@ -185,6 +185,7 @@
     <Compile Include="CustomersForm.Designer.cs">
       <DependentUpon>CustomersForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Db.cs" />
     <Compile Include="MedicinesForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -239,6 +240,7 @@
     <Compile Include="StatIconBox.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Stock.cs" />
     <Compile Include="SuppliersForm.cs">
       <SubType>Form</SubType>
     </Compile>
