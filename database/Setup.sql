@@ -73,3 +73,4 @@ GROUP BY s.Id, s.SaleDate;
 GO
 COMMIT TRANSACTION;
 GO
+:r ".\database\UpgradeAccounts.sql"

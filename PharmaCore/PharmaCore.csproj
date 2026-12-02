@@ -178,7 +178,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AppData.cs" />
+    <Compile Include="Accounts.cs" />
     <Compile Include="Checkout.cs" />
     <Compile Include="CustomersForm.cs">
       <SubType>Form</SubType>

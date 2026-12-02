@@ -15,9 +15,13 @@ namespace PharmaCore
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
-            if (username == "admin" && password == AppData.DemoPassword)
+            bool authenticated = false;
+            lblError.Visible = false;
+            if (!Db.Run(() => authenticated = Accounts.SignIn(username, password)))
+                return;
+
+            if (authenticated)
             {
-                lblError.Visible = false;
                 Hide();
                 using (DashboardForm dashboard = new DashboardForm(username))
                 {

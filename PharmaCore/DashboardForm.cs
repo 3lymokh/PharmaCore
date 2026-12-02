@@ -1,6 +1,6 @@
 ﻿using PharmaCore;
 using System;
-using System.Linq;
+using System.Data;
 using System.Windows.Forms;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -141,7 +141,6 @@ namespace PharmaCore
             SetActiveButton(btnOverview);
 
             // Load Dashboard Data
-            LoadInventoryStatus();
             ShowOverview();
         }
         private void SetupSidebarIcons()
@@ -186,23 +185,16 @@ namespace PharmaCore
         // Update Dashboard Statistics
         private void RefreshOverview()
         {
-            lblTotalMedicinesValue.Text =
-                AppData.Medicines.Count.ToString();
-
-            lblLowStockValue.Text =
-                AppData.Medicines.Count(m => m.Quantity <= 10).ToString();
-
-            lblExpiringSoonValue.Text =
-                AppData.Medicines.Count(m =>
-                    m.ExpiryDate.Date >= DateTime.Today &&
-                    m.ExpiryDate.Date <= DateTime.Today.AddDays(30)
-                ).ToString();
-
-            decimal todayTotal = AppData.Sales
-                .Where(s => s.Date.Date == DateTime.Today)
-                .Sum(s => s.Total);
-
-            lblTodaySalesValue.Text = todayTotal.ToString("C");
+            var summary = Stock.Summary();
+            var today = (DateTime)summary["Today"];
+            decimal sales = (decimal)Db.Scalar(@"SELECT COALESCE(SUM(Total), 0)
+                FROM dbo.SaleTotals WHERE SaleDate >= @today AND SaleDate < DATEADD(day, 1, @today)",
+                Db.P("@today", SqlDbType.Date, today));
+            LoadInventoryStatus();
+            lblTotalMedicinesValue.Text = summary["Medicines"].ToString();
+            lblLowStockValue.Text = summary["LowStock"].ToString();
+            lblExpiringSoonValue.Text = summary["ExpiringSoon"].ToString();
+            lblTodaySalesValue.Text = sales.ToString("C");
         }
 
         // Show Dashboard Overview
@@ -219,8 +211,12 @@ namespace PharmaCore
             pnlChildHost.Visible = false;
             pnlOverview.Visible = true;
 
-            LoadInventoryStatus();
-            RefreshOverview();
+            if (!Db.Run(RefreshOverview))
+            {
+                dgvInventory.DataSource = null;
+                lblTotalMedicinesValue.Text = lblLowStockValue.Text =
+                    lblExpiringSoonValue.Text = lblTodaySalesValue.Text = "—";
+            }
         }
 
         // Open Other Forms Inside Dashboard
@@ -252,21 +248,10 @@ namespace PharmaCore
         // Load Inventory Data
         private void LoadInventoryStatus()
         {
-            var rows = AppData.Medicines
-                .Select(m => new
-                {
-                    Medicine = m.Name,
-
-                    Status = m.Quantity == 0
-                        ? "Out of Stock"
-                        : m.Quantity <= 10
-                            ? "Low Stock"
-                            : "In Stock"
-                })
-                .ToList();
-
-            dgvInventory.DataSource = null;
-            dgvInventory.DataSource = rows;
+            dgvInventory.DataSource = Db.Table(@"SELECT Name AS Medicine,
+                CASE WHEN Quantity = 0 THEN 'Out of Stock'
+                     WHEN Quantity <= 10 THEN 'Low Stock' ELSE 'In Stock' END AS Status
+                FROM dbo.Medicines ORDER BY Name, Id");
 
             dgvInventory.ReadOnly = true;
             dgvInventory.AllowUserToAddRows = false;
@@ -374,7 +359,7 @@ namespace PharmaCore
         private void btnSettings_Click(object sender, EventArgs e)
         {
             SetActiveButton(btnSettings);
-            OpenChildForm(new SettingsForm());
+            OpenChildForm(new SettingsForm(loggedInUser));
         }
 
         // Logout
