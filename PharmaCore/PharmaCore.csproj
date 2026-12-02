@@ -179,6 +179,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppData.cs" />
+    <Compile Include="Checkout.cs" />
     <Compile Include="CustomersForm.cs">
       <SubType>Form</SubType>
     </Compile>
