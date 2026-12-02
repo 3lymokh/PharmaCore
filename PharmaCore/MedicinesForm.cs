@@ -3,14 +3,28 @@ using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using System.Data;
 
 namespace PharmaCore
 {
-    public partial class MedicinesForm : Form
+    public partial class  MedicinesForm : Form
     {
+        private readonly BindingSource rows = new BindingSource();
+        private readonly CheckBox low = new CheckBox
+        {
+            Text = "Low stock only",
+            AutoSize = true
+        };
         public MedicinesForm()
         {
             InitializeComponent();
+            low.Location = new Point(btnSearchMedicine.Right + 12,
+                 btnSearchMedicine.Top + 6);
+            Controls.Add(low);
+            low.CheckedChanged += (s, e) => LoadMedicineData();
+            txtSearchMedicine.MaxLength = 100;
+            dgvMedicines.DataSource = rows;
+            Disposed += (s, e) => rows.Dispose();
             dgvMedicines.ReadOnly = true;
             dgvMedicines.AllowUserToAddRows = false;
             dgvMedicines.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -21,15 +35,13 @@ namespace PharmaCore
 
         private void LoadMedicineData()
         {
-            string query = txtSearchMedicine.Text.Trim().ToLowerInvariant();
-            var rows = AppData.Medicines.Where(m =>
-                m.Name.ToLowerInvariant().Contains(query) ||
-                m.Category.ToLowerInvariant().Contains(query) ||
-                m.BatchNumber.ToLowerInvariant().Contains(query)).ToList();
-
-            dgvMedicines.DataSource = null;
-            dgvMedicines.DataSource = rows;
-            ApplyGridStyle();
+            Db.Run(() => {
+                rows.DataSource = Stock.List(txtSearchMedicine.Text.Trim(),
+                    low.Checked);
+                ApplyGridStyle();
+                dgvMedicines.Columns["SupplierId"].Visible = false;
+                dgvMedicines.Columns["Version"].Visible = false;
+            });
         }
 
         private void ApplyGridStyle()
@@ -80,10 +92,9 @@ namespace PharmaCore
                 e.CellStyle.ForeColor = Color.FromArgb(185, 28, 28);
         }
 
-        private Medicine SelectedMedicine()
+        private DataRowView SelectedMedicine()
         {
-            if (dgvMedicines.CurrentRow == null) return null;
-            return dgvMedicines.CurrentRow.DataBoundItem as Medicine;
+            return dgvMedicines.CurrentRow?.DataBoundItem as DataRowView;
         }
 
         private void btnSearchMedicine_Click(object sender, EventArgs e) { LoadMedicineData(); }
@@ -97,7 +108,7 @@ namespace PharmaCore
 
         private void btnEditMedicine_Click(object sender, EventArgs e)
         {
-            Medicine medicine = SelectedMedicine();
+            DataRowView medicine = SelectedMedicine();
             if (medicine == null)
             {
                 MessageBox.Show("Select a medicine first.");
@@ -109,17 +120,17 @@ namespace PharmaCore
 
         private void btnDeleteMedicine_Click(object sender, EventArgs e)
         {
-            Medicine medicine = SelectedMedicine();
+            DataRowView medicine = SelectedMedicine();
             if (medicine == null)
             {
                 MessageBox.Show("Select a medicine first.");
                 return;
             }
-            DialogResult answer = MessageBox.Show("Delete " + medicine.Name + "?", "Confirm delete",
+            DialogResult answer = MessageBox.Show("Delete " + medicine["Name"] + "?", "Confirm delete",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (answer == DialogResult.Yes)
             {
-                AppData.Medicines.Remove(medicine);
+                Db.Run(() => Stock.Delete(medicine));
                 LoadMedicineData();
             }
         }

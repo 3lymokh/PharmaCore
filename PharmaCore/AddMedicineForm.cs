@@ -1,99 +1,69 @@
-﻿
-
-using System;
+﻿using System;
 using System.Linq;
 using System.Windows.Forms;
+using System.Data;
 
 namespace PharmaCore
 {
     public partial class AddMedicineForm : Form
     {
-        private readonly Medicine editingMedicine;
-
+        private readonly DataRowView editingMedicine;
         public AddMedicineForm() : this(null) { }
-
-        public AddMedicineForm(Medicine medicine)
+        public AddMedicineForm(DataRowView row)
         {
             InitializeComponent();
-            editingMedicine = medicine;
-
-            cmbCategory.Items.AddRange(new object[]
-                { "Analgesics", "Antibiotics", "Vitamins", "General" });
-
-            cmbSupplier.Items.AddRange(AppData.Suppliers
-                .Select(s => string.IsNullOrWhiteSpace(s.Company) ? s.Name : s.Company)
-                .Concat(AppData.Medicines.Select(m => m.Supplier))
-                .Concat(new[] { "PharmaCorp", "MedLife", "HealthPlus", "Other" })
-                .Where(name => !string.IsNullOrWhiteSpace(name))
-                .Distinct()
-                .Cast<object>()
-                .ToArray());
-
-            if (editingMedicine != null) LoadExistingMedicine();
+            editingMedicine = row;
+            txtMedicineName.MaxLength = 100;
+            txtBatchNumber.MaxLength = 40;
+            cmbCategory.MaxLength = 50;
+            cmbCategory.Items.AddRange(new[] {
+                "Analgesics", "Antibiotics", "Vitamins", "General" });
+            cmbSupplier.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSupplier.DisplayMember = "DisplayName";
+            cmbSupplier.ValueMember = "Id";
+            Db.Run(() => {
+                cmbSupplier.DataSource = Db.Table(
+                    @"SELECT ID, COALESCE(Company, Name) AS DisplayName
+                      FROM dbo.Suppliers ORDER BY DisplayName,Id");
+            });
+            if (row != null) LoadExistingMedicine();
         }
 
         private void LoadExistingMedicine()
         {
-            txtMedicineName.Text = editingMedicine.Name;
-            cmbCategory.Text = editingMedicine.Category;
-            txtBatchNumber.Text = editingMedicine.BatchNumber;
-
-            nudQuantity.Value = Math.Max(nudQuantity.Minimum,
-                Math.Min(nudQuantity.Maximum, editingMedicine.Quantity));
-
-            nudUnitPrice.Value = Math.Max(nudUnitPrice.Minimum,
-                Math.Min(nudUnitPrice.Maximum, editingMedicine.UnitPrice));
-
-            dtpProductionDate.Value = editingMedicine.ProductionDate;
-            dtpExpiryDate.Value = editingMedicine.ExpiryDate;
-
-            cmbSupplier.Text = editingMedicine.Supplier;
+            var r = editingMedicine;
+            txtMedicineName.Text = (string)r["Name"];
+            cmbCategory.Text = (string)r["Category"];
+            txtBatchNumber.Text = (string)r["BatchNumber"];
+            nudQuantity.Value = (int)r["Quantity"];
+            nudUnitPrice.Value = (decimal)r["UnitPrice"];
+            dtpProductionDate.Value = (DateTime)r["ProductionDate"];
+            dtpExpiryDate.Value = (DateTime)r["ExpiryDate"];
+            cmbSupplier.SelectedValue = r["SupplierId"];
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtMedicineName.Text))
+            string name = txtMedicineName.Text.Trim();
+            string batch = txtBatchNumber.Text.Trim();
+            string category = cmbCategory.Text.Trim();
+            if (name.Length == 0 || batch.Length == 0 ||
+                category.Length == 0 || !(cmbSupplier.SelectedValue is int))
             {
-                MessageBox.Show("Enter a medicine name.", "Missing information",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-                txtMedicineName.Focus();
+                MessageBox.Show("Enter name, batch, category and supplier.");
                 return;
             }
-
-            if (dtpExpiryDate.Value.Date < dtpProductionDate.Value.Date)
+            if (nudUnitPrice.Value <= 0 ||
+                dtpExpiryDate.Value.Date < dtpProductionDate.Value.Date)
             {
-                MessageBox.Show(
-                    "Expiry Date cannot be earlier than Production Date.",
-                    "Invalid Dates",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
-
-                dtpExpiryDate.Focus();
+                MessageBox.Show("Check the price and the production/expiry dates.");
                 return;
             }
-
-            Medicine target = editingMedicine ?? new Medicine
-            {
-                Id = AppData.NextMedicineId()
-            };
-
-            target.Name = txtMedicineName.Text.Trim();
-            target.Category = cmbCategory.Text.Trim().Length == 0 ? "General" : cmbCategory.Text;
-            target.BatchNumber = txtBatchNumber.Text.Trim();
-            target.Quantity = Decimal.ToInt32(nudQuantity.Value);
-            target.UnitPrice = nudUnitPrice.Value;
-
-            target.ProductionDate = dtpProductionDate.Value.Date;
-            target.ExpiryDate = dtpExpiryDate.Value.Date;
-
-            target.Supplier = cmbSupplier.Text.Trim();
-
-            if (editingMedicine == null) AppData.Medicines.Add(target);
-
-            DialogResult = DialogResult.OK;
-            Close();
+            bool saved = Db.Run(() => Stock.Save(editingMedicine, name,
+                category, batch, (int)cmbSupplier.SelectedValue,
+                (int)nudQuantity.Value, nudUnitPrice.Value,
+                dtpProductionDate.Value, dtpExpiryDate.Value));
+            if (saved) { DialogResult = DialogResult.OK; Close(); }
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
