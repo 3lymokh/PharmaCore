@@ -33,10 +33,9 @@ namespace PharmaCore
         private void LoadMedicines()
         {
             cmbMedicines.DataSource = null;
-            cmbMedicines.DataSource = AppData.Medicines
-                .Where(m => m.Quantity > 0 && m.ExpiryDate.Date >= DateTime.Today).ToList();
             cmbMedicines.DisplayMember = "Name";
             cmbMedicines.ValueMember = "Id";
+            Db.Run(() => { cmbMedicines.DataSource = Stock.Sellable(); });
         }
 
         private void RefreshCart()
@@ -90,56 +89,28 @@ namespace PharmaCore
 
         private void btnCheckout_Click(object sender, EventArgs e)
         {
-            if (cart.Count == 0)
+            if (cart.Count == 0) { MessageBox.Show("The cart is empty."); return; }
+            var items = cart.Select(r => new SaleItem
             {
-                MessageBox.Show("The cart is empty.");
-                return;
-            }
-
-            foreach (CartRow row in cart)
+                MedicineId = r.MedicineId,
+                Quantity = r.Quantity,
+                UnitPrice = r.UnitPrice
+            }).ToList();
+            int id = 0;
+            if (Db.Run(() => { id = Checkout.Save(items); }))
             {
-                Medicine current = AppData.Medicines.FirstOrDefault(m => m.Id == row.MedicineId);
-                if (current == null || current.Quantity < row.Quantity ||
-                    current.ExpiryDate.Date < DateTime.Today)
-                {
-                    MessageBox.Show("Stock or expiry changed. Refresh the cart and try again.");
-                    LoadMedicines();
-                    return;
-                }
+                MessageBox.Show("Sale #" + id + " saved. Total: "
+                    + cart.Sum(r => r.LineTotal).ToString("C"));
+                cart.Clear();
+                RefreshCart();
+                LoadMedicines();
             }
-
-            List<SaleItem> items = new List<SaleItem>();
-            foreach (CartRow row in cart)
-            {
-                Medicine current = AppData.Medicines.First(m => m.Id == row.MedicineId);
-                current.Quantity -= row.Quantity;
-                items.Add(new SaleItem
-                {
-                    MedicineId = row.MedicineId,
-                    MedicineName = row.MedicineName,
-                    Quantity = row.Quantity,
-                    UnitPrice = row.UnitPrice
-                });
-            }
-
-            Sale sale = new Sale { Id = AppData.NextSaleId(), Date = DateTime.Now, Items = items };
-            AppData.Sales.Add(sale);
-
-            MessageBox.Show("Sale " + sale.Id + " recorded. Total: " + sale.Total.ToString("C"));
-            cart.Clear();
-            LoadMedicines();
-            RefreshCart();
         }
         private void SalesForm_Load(object sender, EventArgs e)
         {
         }
 
-        private void lblMedicine_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void cmbMedicines_SelectedIndexChanged(object sender, EventArgs e)
+        private void lbl_Click(object sender, EventArgs e)
         {
 
         }

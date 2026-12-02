@@ -27,8 +27,8 @@
             this.lblWordTotal = new System.Windows.Forms.Label();
             this.lblTotal = new System.Windows.Forms.Label();
             this.btnCheckout = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblPharmacyManagementSales = new System.Windows.Forms.Label();
+            this.lblSales = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.nudQty)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).BeginInit();
             this.SuspendLayout();
@@ -38,22 +38,20 @@
             this.lblMedicine.AutoSize = true;
             this.lblMedicine.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMedicine.ForeColor = System.Drawing.Color.Black;
-            this.lblMedicine.Location = new System.Drawing.Point(75, 100);
+            this.lblMedicine.Location = new System.Drawing.Point(75, 128);
             this.lblMedicine.Name = "lblMedicine";
             this.lblMedicine.Size = new System.Drawing.Size(105, 27);
             this.lblMedicine.TabIndex = 0;
             this.lblMedicine.Text = "Medicine";
-            this.lblMedicine.Click += new System.EventHandler(this.lblMedicine_Click);
             // 
             // cmbMedicines
             // 
             this.cmbMedicines.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbMedicines.FormattingEnabled = true;
-            this.cmbMedicines.Location = new System.Drawing.Point(80, 136);
+            this.cmbMedicines.Location = new System.Drawing.Point(80, 167);
             this.cmbMedicines.Name = "cmbMedicines";
             this.cmbMedicines.Size = new System.Drawing.Size(303, 24);
             this.cmbMedicines.TabIndex = 1;
-            this.cmbMedicines.SelectedIndexChanged += new System.EventHandler(this.cmbMedicines_SelectedIndexChanged);
             // 
             // lblQuantity
             // 
@@ -61,7 +59,7 @@
             this.lblQuantity.AutoSize = true;
             this.lblQuantity.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblQuantity.ForeColor = System.Drawing.Color.Black;
-            this.lblQuantity.Location = new System.Drawing.Point(574, 100);
+            this.lblQuantity.Location = new System.Drawing.Point(561, 128);
             this.lblQuantity.Name = "lblQuantity";
             this.lblQuantity.Size = new System.Drawing.Size(99, 27);
             this.lblQuantity.TabIndex = 2;
@@ -70,7 +68,7 @@
             // nudQty
             // 
             this.nudQty.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.nudQty.Location = new System.Drawing.Point(579, 136);
+            this.nudQty.Location = new System.Drawing.Point(566, 167);
             this.nudQty.Name = "nudQty";
             this.nudQty.Size = new System.Drawing.Size(204, 22);
             this.nudQty.TabIndex = 3;
@@ -81,9 +79,9 @@
             this.btnAddToCart.BackColor = System.Drawing.SystemColors.Highlight;
             this.btnAddToCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddToCart.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnAddToCart.Location = new System.Drawing.Point(837, 122);
+            this.btnAddToCart.Location = new System.Drawing.Point(836, 153);
             this.btnAddToCart.Name = "btnAddToCart";
-            this.btnAddToCart.Size = new System.Drawing.Size(113, 51);
+            this.btnAddToCart.Size = new System.Drawing.Size(109, 51);
             this.btnAddToCart.TabIndex = 4;
             this.btnAddToCart.Text = "Add to Cart";
             this.btnAddToCart.UseVisualStyleBackColor = false;
@@ -94,7 +92,7 @@
             this.btnRemoveFromCart.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnRemoveFromCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRemoveFromCart.ForeColor = System.Drawing.Color.Red;
-            this.btnRemoveFromCart.Location = new System.Drawing.Point(977, 122);
+            this.btnRemoveFromCart.Location = new System.Drawing.Point(977, 153);
             this.btnRemoveFromCart.Name = "btnRemoveFromCart";
             this.btnRemoveFromCart.Size = new System.Drawing.Size(109, 51);
             this.btnRemoveFromCart.TabIndex = 5;
@@ -109,7 +107,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvCart.BackgroundColor = System.Drawing.SystemColors.Control;
             this.dgvCart.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvCart.Location = new System.Drawing.Point(80, 177);
+            this.dgvCart.Location = new System.Drawing.Point(80, 216);
             this.dgvCart.Name = "dgvCart";
             this.dgvCart.RowHeadersWidth = 51;
             this.dgvCart.RowTemplate.Height = 24;
@@ -122,7 +120,7 @@
             this.lblWordTotal.AutoSize = true;
             this.lblWordTotal.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblWordTotal.ForeColor = System.Drawing.Color.Black;
-            this.lblWordTotal.Location = new System.Drawing.Point(75, 621);
+            this.lblWordTotal.Location = new System.Drawing.Point(75, 649);
             this.lblWordTotal.Name = "lblWordTotal";
             this.lblWordTotal.Size = new System.Drawing.Size(76, 27);
             this.lblWordTotal.TabIndex = 7;
@@ -134,7 +132,7 @@
             this.lblTotal.AutoSize = true;
             this.lblTotal.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotal.ForeColor = System.Drawing.Color.Black;
-            this.lblTotal.Location = new System.Drawing.Point(157, 621);
+            this.lblTotal.Location = new System.Drawing.Point(156, 649);
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(24, 27);
             this.lblTotal.TabIndex = 8;
@@ -146,7 +144,7 @@
             this.btnCheckout.BackColor = System.Drawing.SystemColors.Highlight;
             this.btnCheckout.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCheckout.ForeColor = System.Drawing.SystemColors.HighlightText;
-            this.btnCheckout.Location = new System.Drawing.Point(901, 612);
+            this.btnCheckout.Location = new System.Drawing.Point(901, 640);
             this.btnCheckout.Name = "btnCheckout";
             this.btnCheckout.Size = new System.Drawing.Size(185, 49);
             this.btnCheckout.TabIndex = 9;
@@ -154,36 +152,37 @@
             this.btnCheckout.UseVisualStyleBackColor = false;
             this.btnCheckout.Click += new System.EventHandler(this.btnCheckout_Click);
             // 
-            // label1
+            // lblPharmacyManagementSales
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.Navy;
-            this.label1.Location = new System.Drawing.Point(73, 44);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(108, 39);
-            this.label1.TabIndex = 10;
-            this.label1.Text = "Sales";
+            this.lblPharmacyManagementSales.AutoSize = true;
+            this.lblPharmacyManagementSales.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPharmacyManagementSales.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.lblPharmacyManagementSales.Location = new System.Drawing.Point(75, 18);
+            this.lblPharmacyManagementSales.Name = "lblPharmacyManagementSales";
+            this.lblPharmacyManagementSales.Size = new System.Drawing.Size(293, 25);
+            this.lblPharmacyManagementSales.TabIndex = 10;
+            this.lblPharmacyManagementSales.Text = "PHARMACY MANAGEMENT";
+            this.lblPharmacyManagementSales.Click += new System.EventHandler(this.lbl_Click);
             // 
-            // label2
+            // lblSales
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label2.Location = new System.Drawing.Point(75, 9);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(293, 25);
-            this.label2.TabIndex = 11;
-            this.label2.Text = "PHARMACY MANAGEMENT";
+            this.lblSales.AutoSize = true;
+            this.lblSales.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSales.ForeColor = System.Drawing.Color.Navy;
+            this.lblSales.Location = new System.Drawing.Point(73, 55);
+            this.lblSales.Name = "lblSales";
+            this.lblSales.Size = new System.Drawing.Size(108, 39);
+            this.lblSales.TabIndex = 11;
+            this.lblSales.Text = "Sales";
             // 
             // SalesForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
-            this.ClientSize = new System.Drawing.Size(1199, 715);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
+            this.ClientSize = new System.Drawing.Size(1325, 715);
+            this.Controls.Add(this.lblSales);
+            this.Controls.Add(this.lblPharmacyManagementSales);
             this.Controls.Add(this.btnCheckout);
             this.Controls.Add(this.lblTotal);
             this.Controls.Add(this.lblWordTotal);
@@ -217,7 +216,7 @@
         private System.Windows.Forms.Label lblWordTotal;
         private System.Windows.Forms.Label lblTotal;
         private System.Windows.Forms.Button btnCheckout;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblPharmacyManagementSales;
+        private System.Windows.Forms.Label lblSales;
     }
 }
