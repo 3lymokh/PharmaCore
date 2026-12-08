@@ -1,0 +1,33 @@
+<Project ToolsVersion="Current" DefaultTargets="Build"
+ xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+    <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+    <ProjectGuid>{9F73CE7D-5102-4527-A00A-6D9C98B432C1}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PharmaCore.Server</RootNamespace>
+    <AssemblyName>PharmaCore.Server</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <DebugSymbols Condition="'$(Configuration)'=='Debug'">true</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <None Include="App.config" />
+    <Compile Include="Program.cs" />
+    <Compile Include="AuditLog.cs" Condition="Exists('AuditLog.cs')" />
+    <Compile Include="StockQuery.cs" Condition="Exists('StockQuery.cs')" />
+    <Compile Include="StockServer.cs" Condition="Exists('StockServer.cs')" />
+    <Compile Include="ServerForm.cs" />
+    <ProjectReference Include="..\PharmaCore.Protocol\PharmaCore.Protocol.csproj">
+      <Project>{5B92E41D-FFDD-4554-8165-5B1D995B12A1}</Project>
+      <Name>PharmaCore.Protocol</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
