@@ -12,8 +12,13 @@ namespace PharmaCore
 {
     public partial class SettingsForm : Form
     {
-        public SettingsForm()
+        private readonly string username;
+
+        public SettingsForm() : this("admin") { }
+
+        internal SettingsForm(string username)
         {
+            this.username = username;
             InitializeComponent();
         }
 
@@ -49,12 +54,6 @@ namespace PharmaCore
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (txtCurrentPassword.Text != AppData.DemoPassword)
-            {
-                MessageBox.Show("Current password is incorrect.");
-                return;
-            }
-
             if (string.IsNullOrWhiteSpace(txtNewPassword.Text) ||
                 txtNewPassword.Text.Length < 4)
             {
@@ -68,13 +67,14 @@ namespace PharmaCore
                 return;
             }
 
-            AppData.DemoPassword = txtNewPassword.Text;
+            if (!Db.Run(() => Accounts.ChangePassword(username, txtCurrentPassword.Text, txtNewPassword.Text)))
+                return;
 
             txtCurrentPassword.Clear();
             txtNewPassword.Clear();
             txtConfirmPassword.Clear();
 
-            MessageBox.Show("Password changed for this session only.");
+            MessageBox.Show("Password changed successfully.");
         }
 
         private void lblSubtitle_Click(object sender, EventArgs e)

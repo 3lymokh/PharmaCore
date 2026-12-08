@@ -66,6 +66,17 @@ namespace PharmaCore
                 Db.P("@v", SqlDbType.Binary, row["Version"], 8));
         }
 
+        internal static DataRow Summary()
+        {
+            return Db.Table(@"DECLARE @today date = CAST(GETDATE() AS date);
+                SELECT @today AS Today, COUNT(*) AS Medicines,
+                    COUNT(CASE WHEN Quantity <= 10 THEN 1 END) AS LowStock,
+                    COUNT(CASE WHEN ExpiryDate < @today THEN 1 END) AS Expired,
+                    COUNT(CASE WHEN ExpiryDate BETWEEN @today AND DATEADD(day, 30, @today)
+                               THEN 1 END) AS ExpiringSoon
+                FROM dbo.Medicines").Rows[0];
+        }
+
         internal static List<Medicine> Sellable()
         {
             const string sql = @"SELECT Id, Name, Quantity, UnitPrice

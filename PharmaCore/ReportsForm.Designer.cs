@@ -44,9 +44,9 @@
             this.pnlExpiringCard = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
             this.panel6 = new System.Windows.Forms.Panel();
-            this.pnlStockChart = new System.Windows.Forms.Panel();
+            this.salesChart = new PharmaCore.SalesBarChart();
             this.pnlExpiringSoon = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblExpiringSoonValue = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.panel8 = new System.Windows.Forms.Panel();
             this.pnlTotalSales.SuspendLayout();
@@ -346,36 +346,36 @@
             this.panel6.Size = new System.Drawing.Size(294, 3);
             this.panel6.TabIndex = 11;
             // 
-            // pnlStockChart
+            // salesChart
             // 
-            this.pnlStockChart.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.pnlStockChart.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.pnlStockChart.Location = new System.Drawing.Point(43, 279);
-            this.pnlStockChart.Name = "pnlStockChart";
-            this.pnlStockChart.Size = new System.Drawing.Size(647, 330);
-            this.pnlStockChart.TabIndex = 12;
-            this.pnlStockChart.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlStockChart_Paint);
+            this.salesChart.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.salesChart.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.salesChart.Location = new System.Drawing.Point(43, 279);
+            this.salesChart.Name = "salesChart";
+            this.salesChart.Size = new System.Drawing.Size(647, 330);
+            this.salesChart.TabIndex = 12;
+            this.salesChart.Title = "Sales - Last 7 Days";
             // 
             // pnlExpiringSoon
             // 
             this.pnlExpiringSoon.BackColor = System.Drawing.Color.White;
             this.pnlExpiringSoon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlExpiringSoon.Controls.Add(this.label2);
+            this.pnlExpiringSoon.Controls.Add(this.lblExpiringSoonValue);
             this.pnlExpiringSoon.Controls.Add(this.label4);
             this.pnlExpiringSoon.Location = new System.Drawing.Point(1081, 143);
             this.pnlExpiringSoon.Name = "pnlExpiringSoon";
             this.pnlExpiringSoon.Size = new System.Drawing.Size(296, 98);
             this.pnlExpiringSoon.TabIndex = 13;
             // 
-            // label2
+            // lblExpiringSoonValue
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(10, 37);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(35, 41);
-            this.label2.TabIndex = 3;
-            this.label2.Text = "1";
+            this.lblExpiringSoonValue.AutoSize = true;
+            this.lblExpiringSoonValue.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblExpiringSoonValue.Location = new System.Drawing.Point(10, 37);
+            this.lblExpiringSoonValue.Name = "lblExpiringSoonValue";
+            this.lblExpiringSoonValue.Size = new System.Drawing.Size(35, 41);
+            this.lblExpiringSoonValue.TabIndex = 3;
+            this.lblExpiringSoonValue.Text = "1";
             // 
             // label4
             // 
@@ -407,7 +407,7 @@
             this.Controls.Add(this.panel6);
             this.Controls.Add(this.pnlLowStock);
             this.Controls.Add(this.pnlExpiringSoon);
-            this.Controls.Add(this.pnlStockChart);
+            this.Controls.Add(this.salesChart);
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.pnlExpired);
@@ -464,9 +464,9 @@
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Panel pnlStockChart;
+        private SalesBarChart salesChart;
         private System.Windows.Forms.Panel pnlExpiringSoon;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblExpiringSoonValue;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Panel panel8;
     }
