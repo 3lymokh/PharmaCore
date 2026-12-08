@@ -1,27 +1,18 @@
-﻿using PharmaCore;
-using System;
-using System.Data;
+﻿using System;
 using System.Drawing;
-using System.Linq;
 using System.Windows.Forms;
 
 namespace PharmaCore
 {
-
     public partial class ReportsForm : Form
     {
         public ReportsForm()
         {
             InitializeComponent();
-
             SetupStatCardsIcons();
-            if (!Db.Run(LoadReports))
-            {
-                lblTotalSalesValue.Text = lblExpiredValue.Text =
-                    lblLowStockValue.Text = lblExpiringSoonValue.Text = "—";
-                salesChart.Visible = false;
-            }
+            SetupReportTools();
         }
+
         private void AddStatIconToCard(Control card, StatIconType iconType)
         {
             if (card == null) return;
@@ -68,57 +59,20 @@ namespace PharmaCore
             AddStatIconToCard(pnlLowStock, StatIconType.LowStock);
             AddStatIconToCard(pnlExpiringSoon, StatIconType.ExpiringSoon);
         }
-        private void LoadReports()
+
+        private async void ReportsForm_Load(object sender, EventArgs e)
         {
-            var summary = Stock.Summary();
-            DateTime today = (DateTime)summary["Today"];
-            var sales = Db.Table(@"SELECT Id AS ID, SaleDate AS [DATE], Total AS TOTAL
-                FROM dbo.SaleTotals ORDER BY SaleDate DESC, Id DESC");
-            var expiring = Db.Table(@"SELECT Name AS NAME, Quantity AS QUANTITY,
-                ExpiryDate AS [EXPIRY DATE],
-                CASE WHEN ExpiryDate < @today THEN 'Expired' ELSE 'Expiring Soon' END AS STATUS
-                FROM dbo.Medicines WHERE ExpiryDate <= DATEADD(day, 30, @today)
-                ORDER BY ExpiryDate, Name, Id", Db.P("@today", SqlDbType.Date, today));
-
-            dgvSales.AutoGenerateColumns = false;
-            dgvSales.DataSource = sales;
-            colSaleTotal.DefaultCellStyle.Format = "0.00";
-            dgvExpiring.AutoGenerateColumns = false;
-            dgvExpiring.DataSource = expiring;
-            colExpiryDate.DefaultCellStyle.Format = "d";
-
-            lblExpiredValue.Text = summary["Expired"].ToString();
-            lblLowStockValue.Text = summary["LowStock"].ToString();
-            lblExpiringSoonValue.Text = summary["ExpiringSoon"].ToString();
-
-            DateTime firstDay = today.AddDays(-6);
-            decimal total = 0m;
-            decimal[] dailyTotals = new decimal[7];
-            foreach (DataRow sale in sales.Rows)
-            {
-                decimal amount = (decimal)sale["TOTAL"];
-                total += amount;
-                int day = (((DateTime)sale["DATE"]).Date - firstDay).Days;
-                if (day >= 0 && day < dailyTotals.Length)
-                    dailyTotals[day] += amount;
-            }
-            lblTotalSalesValue.Text = "$" + total.ToString("0.00");
-            var labels = Enumerable.Range(0, dailyTotals.Length)
-                .Select(day => firstDay.AddDays(day).ToString("ddd")).ToArray();
-            salesChart.SetData(labels, dailyTotals);
+            await StartReportAsync();
         }
 
-        private void lblTotalSalesValue_Click(object sender, EventArgs e)
+        private async void btnRefresh_Click(object sender, EventArgs e)
         {
+            await StartReportAsync();
         }
 
-        private void label4_Click(object sender, EventArgs e)
+        private void btnCancel_Click(object sender, EventArgs e)
         {
+            run?.Cancel();
         }
-
-        private void ReportsForm_Load(object sender, EventArgs e)
-        {
-        }
-
     }
 }
