@@ -1,0 +1,9 @@
+[
+  {
+    "Name": "PharmaCore and stock server",
+    "Projects": [
+      { "Path": "PharmaCore.Server\\PharmaCore.Server.csproj", "Action": "Start" },
+      { "Path": "PharmaCore\\PharmaCore.csproj", "Action": "Start" }
+    ]
+  }
+]

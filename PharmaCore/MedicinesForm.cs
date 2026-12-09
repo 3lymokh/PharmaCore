@@ -58,7 +58,10 @@ namespace PharmaCore
             dgvMedicines.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(249, 250, 251);
 
             if (dgvMedicines.Columns.Contains("Id"))
-                dgvMedicines.Columns["Id"].Visible = false;
+            {
+                dgvMedicines.Columns["Id"].Visible = true;
+                dgvMedicines.Columns["Id"].HeaderText = "Medicine ID";
+            }
             if (dgvMedicines.Columns.Contains("BatchNumber"))
                 dgvMedicines.Columns["BatchNumber"].HeaderText = "Batch Number";
             if (dgvMedicines.Columns.Contains("UnitPrice"))

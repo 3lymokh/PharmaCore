@@ -124,6 +124,7 @@ namespace PharmaCore
         public DashboardForm(string username)
         {
             InitializeComponent();
+            SetupBranchNavigation();
             pnlOverview.AutoScroll = true;
             pnlOverview.AutoScrollMinSize = pnlOverview.ClientSize;
             MakeRoundedButton(pnlAdmin, 20);
@@ -159,14 +160,9 @@ namespace PharmaCore
         {
             Button[] buttons =
             {
-        btnOverview,
-        btnMedicines,
-        btnSales,
-        btnCustomers,
-        btnSuppliers,
-        btnReports,
-        btnSettings
-    };
+                btnOverview, btnMedicines, btnSales, btnCustomers,
+                btnSuppliers, btnReports, btnSettings, btnBranch
+            };
 
             foreach (Button btn in buttons)
             {
@@ -200,13 +196,6 @@ namespace PharmaCore
         // Show Dashboard Overview
         private void ShowOverview()
         {
-            if (activeChild != null)
-            {
-                activeChild.Close();
-                activeChild.Dispose();
-                activeChild = null;
-            }
-
             pnlChildHost.Controls.Clear();
             pnlChildHost.Visible = false;
             pnlOverview.Visible = true;
@@ -222,12 +211,6 @@ namespace PharmaCore
         // Open Other Forms Inside Dashboard
         private void OpenChildForm(Form child)
         {
-            if (activeChild != null)
-            {
-                activeChild.Close();
-                activeChild.Dispose();
-            }
-
             pnlOverview.Visible = false;
             pnlChildHost.Controls.Clear();
 
@@ -320,46 +303,39 @@ namespace PharmaCore
         }
 
         // Sidebar Buttons
-        private void btnOverview_Click(object sender, EventArgs e)
+        private async void btnOverview_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnOverview);
-            ShowOverview();
+            await NavigateAsync(btnOverview, null);
         }
 
-        private void btnMedicines_Click(object sender, EventArgs e)
+        private async void btnMedicines_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnMedicines);
-            OpenChildForm(new MedicinesForm());
+            await NavigateAsync(btnMedicines, () => new MedicinesForm());
         }
 
-        private void btnSales_Click(object sender, EventArgs e)
+        private async void btnSales_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnSales);
-            OpenChildForm(new SalesForm());
+            await NavigateAsync(btnSales, () => new SalesForm());
         }
 
-        private void btnCustomers_Click(object sender, EventArgs e)
+        private async void btnCustomers_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnCustomers);
-            OpenChildForm(new CustomersForm());
+            await NavigateAsync(btnCustomers, () => new CustomersForm());
         }
 
-        private void btnSuppliers_Click(object sender, EventArgs e)
+        private async void btnSuppliers_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnSuppliers);
-            OpenChildForm(new SuppliersForm());
+            await NavigateAsync(btnSuppliers, () => new SuppliersForm());
         }
 
-        private void btnReports_Click(object sender, EventArgs e)
+        private async void btnReports_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnReports);
-            OpenChildForm(new ReportsForm());
+            await NavigateAsync(btnReports, () => new ReportsForm());
         }
 
-        private void btnSettings_Click(object sender, EventArgs e)
+        private async void btnSettings_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnSettings);
-            OpenChildForm(new SettingsForm(loggedInUser));
+            await NavigateAsync(btnSettings, () => new SettingsForm(loggedInUser));
         }
 
         // Logout
