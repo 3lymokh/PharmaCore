@@ -109,6 +109,51 @@ namespace PharmaCore.Server
 
         internal void Release() { stop.Dispose(); }
 
+        // Sends one message to every connected client at the same time.
+        // Returns how many clients received it.
+        internal async Task<int> BroadcastAsync(string text)
+        {
+            string message = "MSG|" + text;
+            Session[] targets;
+            lock (sync) targets = active.Values.ToArray();
+            if (targets.Length == 0)
+            {
+                log.Add("Broadcast skipped, no clients connected");
+                return 0;
+            }
+
+            using (var limit = CancellationTokenSource
+                       .CreateLinkedTokenSource(stop.Token))
+            {
+                limit.CancelAfter(3000);
+                bool[] results = await Task.WhenAll(
+                    targets.Select(t => SendToAsync(t, message, limit.Token)))
+                    .ConfigureAwait(false);
+                int sent = results.Count(r => r);
+                log.Add("Broadcast sent to " + sent + " of " +
+                        targets.Length + " client(s): " + text);
+                return sent;
+            }
+        }
+
+        private async Task<bool> SendToAsync(Session s, string message,
+            CancellationToken token)
+        {
+            try
+            {
+                var stream = s.Client.GetStream();
+                await Wire.SendAsync(stream, s.Gate, message, token)
+                          .ConfigureAwait(false);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                log.Add("Broadcast failed for " + s.Address + ": " +
+                        ex.Message);
+                return false;
+            }
+        }
+
         private void RegisterAndStart(TcpClient client)
         {
             Session s;

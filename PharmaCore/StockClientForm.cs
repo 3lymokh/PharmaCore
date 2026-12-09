@@ -19,11 +19,20 @@ namespace PharmaCore
             internal readonly SemaphoreSlim Gate = new SemaphoreSlim(1, 1);
             internal NetworkStream Stream;
             internal Task Writing = Task.CompletedTask;
+            private int aborted;
 
             internal void Abort()
             {
-                Client.Close();
-                if (!Stop.IsCancellationRequested) Stop.Cancel();
+                if (Interlocked.Exchange(ref aborted, 1) != 0) return;
+                try { Stop.Cancel(); }
+                catch (ObjectDisposedException ex)
+                { System.Diagnostics.Trace.WriteLine(ex.Message); }
+                Task.Run(() =>
+                {
+                    try { Client.Close(); }
+                    catch (Exception ex)
+                    { System.Diagnostics.Trace.WriteLine(ex.Message); }
+                });
             }
         }
 
@@ -99,7 +108,13 @@ namespace PharmaCore
         {
             try
             {
-                await s.Client.ConnectAsync(address, p);
+                Task connecting = s.Client.ConnectAsync(address, p);
+                connecting.ContinueWith(t => { var ignored = t.Exception; },
+                    TaskContinuationOptions.OnlyOnFaulted);
+                Task first = await Task.WhenAny(connecting, Task.Delay(5000));
+                if (first != connecting)
+                    throw new TimeoutException("Connection timed out");
+                await connecting;
                 s.Stop.Token.ThrowIfCancellationRequested();
                 s.Stream = s.Client.GetStream();
                 Display("Connected");
@@ -116,6 +131,29 @@ namespace PharmaCore
                     AddHistory(Describe(reply));
                 }
             }
+            catch (OperationCanceledException)
+            {
+                AddHistory("Connection cancelled");
+            }
+            catch (TimeoutException ex)
+            {
+                AddHistory("Connection failed: " + ex.Message);
+            }
+            catch (SocketException ex)
+            {
+                if (!s.Stop.IsCancellationRequested)
+                    AddHistory("Connection failed: " + ex.Message);
+            }
+            catch (IOException ex)
+            {
+                if (!s.Stop.IsCancellationRequested)
+                    AddHistory("Connection lost: " + ex.Message);
+            }
+            catch (ObjectDisposedException)
+            {
+                if (!s.Stop.IsCancellationRequested)
+                    AddHistory("Connection closed");
+            }
             catch (Exception ex)
             {
                 if (!s.Stop.IsCancellationRequested)
@@ -125,17 +163,24 @@ namespace PharmaCore
             {
                 Display("Disconnecting");
                 s.Abort();
-                await s.Writing;
-                s.Stream?.Dispose();
-                s.Gate.Dispose();
-                s.Stop.Dispose();
-                current = null;
+                await Task.WhenAny(s.Writing, Task.Delay(2000));
+                try { s.Stream?.Dispose(); }
+                catch (Exception ex)
+                { System.Diagnostics.Trace.WriteLine(ex.Message); }
+                if (s.Writing.IsCompleted)
+                {
+                    s.Gate.Dispose();
+                    s.Stop.Dispose();
+                }
+                if (current == s) current = null;
                 Display("Disconnected");
                 AddHistory("Disconnected");
             }
         }
         private static string Describe(string reply)
         {
+            if (reply.StartsWith("MSG|", StringComparison.Ordinal) && reply.Length > 4)
+                return "Server broadcast: " + reply.Substring(4);
             string[] f = reply.Split('|');
             if (reply == "ERR|DB") return "Stock database unavailable";
             if (reply == "ERR|BAD_REQUEST") return "Invalid stock request";
@@ -175,6 +220,23 @@ namespace PharmaCore
                 await Wire.SendAsync(s.Stream, s.Gate, message, s.Stop.Token);
                 AddHistory("Sent " + message);
             }
+            catch (OperationCanceledException)
+            {
+                AddHistory("Send cancelled");
+                s.Abort();
+            }
+            catch (IOException ex)
+            {
+                if (!s.Stop.IsCancellationRequested)
+                    AddHistory("Send failed: " + ex.Message);
+                s.Abort();
+            }
+            catch (SocketException ex)
+            {
+                if (!s.Stop.IsCancellationRequested)
+                    AddHistory("Send failed: " + ex.Message);
+                s.Abort();
+            }
             catch (Exception ex)
             {
                 if (!s.Stop.IsCancellationRequested)
@@ -192,7 +254,13 @@ namespace PharmaCore
             if (s == null) return;
             Display("Disconnecting");
             s.Abort();
-            await lifetime;
+            Task done = lifetime;
+            if (await Task.WhenAny(done, Task.Delay(3000)) != done)
+            {
+                AddHistory("Disconnect timed out, connection abandoned");
+                if (current == s) current = null;
+                Display("Disconnected");
+            }
         }
 
         public async Task StopAsync()
