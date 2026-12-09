@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="PharmaCore/PharmaCore.csproj" Id="417780d2-dfa8-4b7b-a8e0-cf56a49de386" />
+  <Project Path="PharmaCore/PharmaCore.csproj"
+           Id="417780d2-dfa8-4b7b-a8e0-cf56a49de386" />
+  <Project Path="PharmaCore.Protocol/PharmaCore.Protocol.csproj"
+           Id="5b92e41d-ffdd-4554-8165-5b1d995b12a1" />
+  <Project Path="PharmaCore.Server/PharmaCore.Server.csproj"
+           Id="9f73ce7d-5102-4527-a00a-6d9c98b432c1" />
 </Solution>

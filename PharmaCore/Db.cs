@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Configuration;
 using System.Data;
 using System.Linq;
@@ -49,11 +49,12 @@ namespace PharmaCore
             }
         }
 
-        internal static object Scalar(string sql)
+        internal static object Scalar(string sql, params SqlParameter[] args)
         {
             using (var cn = Connection())
             using (var cmd = new SqlCommand(sql, cn))
             {
+                cmd.Parameters.AddRange(args);
                 cn.Open();
                 return cmd.ExecuteScalar();
             }
