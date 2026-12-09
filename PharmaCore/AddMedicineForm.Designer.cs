@@ -38,9 +38,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.nudQuantity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudUnitPrice)).BeginInit();
             this.SuspendLayout();
-            // 
-            // lblmedciine
-            // 
             this.lblmedciine.AutoSize = true;
             this.lblmedciine.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblmedciine.Location = new System.Drawing.Point(363, 43);
@@ -48,9 +45,6 @@
             this.lblmedciine.Size = new System.Drawing.Size(148, 25);
             this.lblmedciine.TabIndex = 0;
             this.lblmedciine.Text = "Medicine Name";
-            // 
-            // lblCategory
-            // 
             this.lblCategory.AutoSize = true;
             this.lblCategory.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCategory.Location = new System.Drawing.Point(363, 111);
@@ -58,9 +52,6 @@
             this.lblCategory.Size = new System.Drawing.Size(92, 25);
             this.lblCategory.TabIndex = 1;
             this.lblCategory.Text = "Category";
-            // 
-            // lblBatch
-            // 
             this.lblBatch.AutoSize = true;
             this.lblBatch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.lblBatch.Location = new System.Drawing.Point(363, 179);
@@ -68,9 +59,6 @@
             this.lblBatch.Size = new System.Drawing.Size(136, 25);
             this.lblBatch.TabIndex = 2;
             this.lblBatch.Text = "Batch Number";
-            // 
-            // lblQuantity
-            // 
             this.lblQuantity.AutoSize = true;
             this.lblQuantity.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.lblQuantity.Location = new System.Drawing.Point(363, 253);
@@ -78,9 +66,6 @@
             this.lblQuantity.Size = new System.Drawing.Size(85, 25);
             this.lblQuantity.TabIndex = 3;
             this.lblQuantity.Text = "Quantity";
-            // 
-            // lblUnit
-            // 
             this.lblUnit.AutoSize = true;
             this.lblUnit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.lblUnit.Location = new System.Drawing.Point(363, 322);
@@ -88,9 +73,6 @@
             this.lblUnit.Size = new System.Drawing.Size(95, 25);
             this.lblUnit.TabIndex = 4;
             this.lblUnit.Text = "Unit Price";
-            // 
-            // lblExpiry
-            // 
             this.lblExpiry.AutoSize = true;
             this.lblExpiry.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.lblExpiry.Location = new System.Drawing.Point(363, 438);
@@ -98,32 +80,20 @@
             this.lblExpiry.Size = new System.Drawing.Size(112, 25);
             this.lblExpiry.TabIndex = 5;
             this.lblExpiry.Text = "Expiry Date";
-            // 
-            // txtMedicineName
-            // 
             this.txtMedicineName.Location = new System.Drawing.Point(368, 71);
             this.txtMedicineName.Name = "txtMedicineName";
             this.txtMedicineName.Size = new System.Drawing.Size(407, 22);
             this.txtMedicineName.TabIndex = 6;
-            // 
-            // cmbCategory
-            // 
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(368, 139);
             this.cmbCategory.Name = "cmbCategory";
             this.cmbCategory.Size = new System.Drawing.Size(407, 24);
             this.cmbCategory.TabIndex = 7;
-            // 
-            // txtBatchNumber
-            // 
             this.txtBatchNumber.Location = new System.Drawing.Point(368, 207);
             this.txtBatchNumber.Name = "txtBatchNumber";
             this.txtBatchNumber.Size = new System.Drawing.Size(407, 22);
             this.txtBatchNumber.TabIndex = 8;
-            // 
-            // nudQuantity
-            // 
             this.nudQuantity.Location = new System.Drawing.Point(368, 281);
             this.nudQuantity.Maximum = new decimal(new int[] {
             100000,
@@ -133,9 +103,6 @@
             this.nudQuantity.Name = "nudQuantity";
             this.nudQuantity.Size = new System.Drawing.Size(407, 22);
             this.nudQuantity.TabIndex = 9;
-            // 
-            // nudUnitPrice
-            // 
             this.nudUnitPrice.DecimalPlaces = 2;
             this.nudUnitPrice.Location = new System.Drawing.Point(368, 350);
             this.nudUnitPrice.Maximum = new decimal(new int[] {
@@ -146,17 +113,11 @@
             this.nudUnitPrice.Name = "nudUnitPrice";
             this.nudUnitPrice.Size = new System.Drawing.Size(407, 22);
             this.nudUnitPrice.TabIndex = 10;
-            // 
-            // dtpExpiryDate
-            // 
             this.dtpExpiryDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpExpiryDate.Location = new System.Drawing.Point(368, 476);
             this.dtpExpiryDate.Name = "dtpExpiryDate";
             this.dtpExpiryDate.Size = new System.Drawing.Size(407, 22);
             this.dtpExpiryDate.TabIndex = 11;
-            // 
-            // lblSupplier
-            // 
             this.lblSupplier.AutoSize = true;
             this.lblSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.lblSupplier.Location = new System.Drawing.Point(363, 501);
@@ -164,18 +125,12 @@
             this.lblSupplier.Size = new System.Drawing.Size(84, 25);
             this.lblSupplier.TabIndex = 12;
             this.lblSupplier.Text = "Supplier";
-            // 
-            // cmbSupplier
-            // 
             this.cmbSupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbSupplier.FormattingEnabled = true;
             this.cmbSupplier.Location = new System.Drawing.Point(368, 542);
             this.cmbSupplier.Name = "cmbSupplier";
             this.cmbSupplier.Size = new System.Drawing.Size(407, 24);
             this.cmbSupplier.TabIndex = 13;
-            // 
-            // btnSave
-            // 
             this.btnSave.BackColor = System.Drawing.SystemColors.HotTrack;
             this.btnSave.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -186,9 +141,6 @@
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // btnCancel
-            // 
             this.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.Location = new System.Drawing.Point(663, 581);
@@ -198,9 +150,6 @@
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
-            // 
-            // lblProduction
-            // 
             this.lblProduction.AutoSize = true;
             this.lblProduction.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.lblProduction.Location = new System.Drawing.Point(363, 375);
@@ -208,17 +157,11 @@
             this.lblProduction.Size = new System.Drawing.Size(151, 25);
             this.lblProduction.TabIndex = 16;
             this.lblProduction.Text = "Production Date";
-            // 
-            // dtpProductionDate
-            // 
             this.dtpProductionDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpProductionDate.Location = new System.Drawing.Point(368, 403);
             this.dtpProductionDate.Name = "dtpProductionDate";
             this.dtpProductionDate.Size = new System.Drawing.Size(407, 22);
             this.dtpProductionDate.TabIndex = 17;
-            // 
-            // AddMedicineForm
-            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1109, 649);

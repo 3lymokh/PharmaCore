@@ -131,17 +131,13 @@ namespace PharmaCore
 
             loggedInUser = username;
 
-            // Connect Inventory Status Event
             dgvInventory.CellFormatting += dgvInventory_CellFormatting;
 
-            // Welcome Information
             lblGreeting.Text = "Welcome, " + loggedInUser;
             lblDate.Text = DateTime.Now.ToString("dddd, yyyy/MM/dd");
             SetupSidebarIcons();
-            // Default Active Button
             SetActiveButton(btnOverview);
 
-            // Load Dashboard Data
             ShowOverview();
         }
         private void SetupSidebarIcons()
@@ -154,7 +150,6 @@ namespace PharmaCore
             AttachNavIconToButton(btnReports, NavIconType.Reports);
             AttachNavIconToButton(btnSettings, NavIconType.Settings);
         }
-        // Set Active Sidebar Button
 
         private void SetActiveButton(Button activeButton)
         {
@@ -172,13 +167,11 @@ namespace PharmaCore
                 btn.FlatAppearance.BorderSize = 0;
             }
 
-            // Only the clicked button changes color
             activeButton.BackColor = Color.FromArgb(35, 35, 105);
             activeButton.ForeColor = Color.White;
         }
 
 
-        // Update Dashboard Statistics
         private void RefreshOverview()
         {
             var summary = Stock.Summary();
@@ -193,7 +186,6 @@ namespace PharmaCore
             lblTodaySalesValue.Text = sales.ToString("C");
         }
 
-        // Show Dashboard Overview
         private void ShowOverview()
         {
             pnlChildHost.Controls.Clear();
@@ -208,7 +200,6 @@ namespace PharmaCore
             }
         }
 
-        // Open Other Forms Inside Dashboard
         private void OpenChildForm(Form child)
         {
             pnlOverview.Visible = false;
@@ -228,7 +219,6 @@ namespace PharmaCore
             child.Show();
         }
 
-        // Load Inventory Data
         private void LoadInventoryStatus()
         {
             dgvInventory.DataSource = Db.Table(@"SELECT Name AS Medicine,
@@ -266,7 +256,6 @@ namespace PharmaCore
                 Color.Black;
         }
 
-        // Change Inventory Status Colors
         private void dgvInventory_CellFormatting(
             object sender,
             DataGridViewCellFormattingEventArgs e)
@@ -302,7 +291,6 @@ namespace PharmaCore
             }
         }
 
-        // Sidebar Buttons
         private async void btnOverview_Click(object sender, EventArgs e)
         {
             await NavigateAsync(btnOverview, null);
@@ -338,7 +326,6 @@ namespace PharmaCore
             await NavigateAsync(btnSettings, () => new SettingsForm(loggedInUser));
         }
 
-        // Logout
         private void btnLogout_Click(object sender, EventArgs e)
         {
             DialogResult answer = MessageBox.Show(

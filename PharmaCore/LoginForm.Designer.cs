@@ -33,9 +33,6 @@
             this.pnlUsername.SuspendLayout();
             this.pnlPassword.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // pnlLoginCard
-            // 
             this.pnlLoginCard.BackColor = System.Drawing.Color.White;
             this.pnlLoginCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlLoginCard.Controls.Add(this.lblLogo);
@@ -52,9 +49,6 @@
             this.pnlLoginCard.Name = "pnlLoginCard";
             this.pnlLoginCard.Size = new System.Drawing.Size(420, 608);
             this.pnlLoginCard.TabIndex = 0;
-            // 
-            // lblLogo
-            // 
             this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
             this.lblLogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(45)))), ((int)(((byte)(61)))));
             this.lblLogo.Location = new System.Drawing.Point(46, 192);
@@ -63,9 +57,6 @@
             this.lblLogo.TabIndex = 0;
             this.lblLogo.Text = "PharamaCore";
             this.lblLogo.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // lblSubtitle
-            // 
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(129)))), ((int)(((byte)(138)))));
             this.lblSubtitle.Location = new System.Drawing.Point(41, 236);
@@ -74,9 +65,6 @@
             this.lblSubtitle.TabIndex = 1;
             this.lblSubtitle.Text = "Pharmacy Management System";
             this.lblSubtitle.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // picLogo
-            // 
             this.picLogo.BackColor = System.Drawing.Color.Transparent;
             this.picLogo.Image = global::PharmaCore.Properties.Resources.Blue_White_Simple_Medical_Pharmacy_Logo;
             this.picLogo.Location = new System.Drawing.Point(104, 16);
@@ -85,18 +73,12 @@
             this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picLogo.TabIndex = 1;
             this.picLogo.TabStop = false;
-            // 
-            // lblUsername
-            // 
             this.lblUsername.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.lblUsername.Location = new System.Drawing.Point(42, 279);
             this.lblUsername.Name = "lblUsername";
             this.lblUsername.Size = new System.Drawing.Size(336, 22);
             this.lblUsername.TabIndex = 2;
             this.lblUsername.Text = "Username";
-            // 
-            // pnlUsername
-            // 
             this.pnlUsername.AccessibleName = "Username field";
             this.pnlUsername.BackColor = System.Drawing.Color.White;
             this.pnlUsername.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -105,9 +87,6 @@
             this.pnlUsername.Name = "pnlUsername";
             this.pnlUsername.Size = new System.Drawing.Size(336, 44);
             this.pnlUsername.TabIndex = 3;
-            // 
-            // txtUsername
-            // 
             this.txtUsername.AccessibleName = "Username";
             this.txtUsername.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtUsername.Font = new System.Drawing.Font("Segoe UI", 11F);
@@ -117,18 +96,12 @@
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(312, 25);
             this.txtUsername.TabIndex = 0;
-            // 
-            // lblPassword
-            // 
             this.lblPassword.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.lblPassword.Location = new System.Drawing.Point(42, 366);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(336, 22);
             this.lblPassword.TabIndex = 4;
             this.lblPassword.Text = "Password";
-            // 
-            // pnlPassword
-            // 
             this.pnlPassword.AccessibleName = "Password field";
             this.pnlPassword.BackColor = System.Drawing.Color.White;
             this.pnlPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -137,9 +110,6 @@
             this.pnlPassword.Name = "pnlPassword";
             this.pnlPassword.Size = new System.Drawing.Size(336, 44);
             this.pnlPassword.TabIndex = 5;
-            // 
-            // txtPassword
-            // 
             this.txtPassword.AccessibleName = "Password";
             this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 11F);
@@ -150,9 +120,6 @@
             this.txtPassword.Size = new System.Drawing.Size(312, 25);
             this.txtPassword.TabIndex = 0;
             this.txtPassword.UseSystemPasswordChar = true;
-            // 
-            // btnSignIn
-            // 
             this.btnSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(113)))), ((int)(((byte)(181)))));
             this.btnSignIn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSignIn.FlatAppearance.BorderSize = 0;
@@ -168,9 +135,6 @@
             this.btnSignIn.Text = "Sign in";
             this.btnSignIn.UseVisualStyleBackColor = false;
             this.btnSignIn.Click += new System.EventHandler(this.btnSignIn_Click);
-            // 
-            // lnkForgotPassword
-            // 
             this.lnkForgotPassword.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(84)))), ((int)(((byte)(139)))));
             this.lnkForgotPassword.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
             this.lnkForgotPassword.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(112)))), ((int)(((byte)(151)))));
@@ -182,9 +146,6 @@
             this.lnkForgotPassword.Text = "Forgot password ?";
             this.lnkForgotPassword.TextAlign = System.Drawing.ContentAlignment.TopRight;
             this.lnkForgotPassword.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkForgotPassword_LinkClicked);
-            // 
-            // lblError
-            // 
             this.lblError.AccessibleRole = System.Windows.Forms.AccessibleRole.Alert;
             this.lblError.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblError.ForeColor = System.Drawing.Color.Firebrick;
@@ -194,9 +155,6 @@
             this.lblError.TabIndex = 8;
             this.lblError.Text = "Invalid username or password.";
             this.lblError.Visible = false;
-            // 
-            // LoginForm
-            // 
             this.AcceptButton = this.btnSignIn;
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;

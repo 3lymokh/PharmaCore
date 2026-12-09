@@ -27,9 +27,6 @@
             this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMedicines)).BeginInit();
             this.SuspendLayout();
-            // 
-            // txtSearchMedicine
-            // 
             this.txtSearchMedicine.Location = new System.Drawing.Point(41, 141);
             this.txtSearchMedicine.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtSearchMedicine.Multiline = true;
@@ -37,9 +34,6 @@
             this.txtSearchMedicine.Size = new System.Drawing.Size(490, 44);
             this.txtSearchMedicine.TabIndex = 0;
             this.txtSearchMedicine.TextChanged += new System.EventHandler(this.txtSearchMedicine_TextChanged);
-            // 
-            // btnSearchMedicine
-            // 
             this.btnSearchMedicine.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(112)))), ((int)(((byte)(186)))));
             this.btnSearchMedicine.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.btnSearchMedicine.Location = new System.Drawing.Point(565, 141);
@@ -50,9 +44,6 @@
             this.btnSearchMedicine.Text = "Search";
             this.btnSearchMedicine.UseVisualStyleBackColor = false;
             this.btnSearchMedicine.Click += new System.EventHandler(this.btnSearchMedicine_Click);
-            // 
-            // btnAddMedicine
-            // 
             this.btnAddMedicine.BackColor = System.Drawing.Color.SeaGreen;
             this.btnAddMedicine.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddMedicine.ForeColor = System.Drawing.Color.White;
@@ -64,9 +55,6 @@
             this.btnAddMedicine.Text = "ADD";
             this.btnAddMedicine.UseVisualStyleBackColor = false;
             this.btnAddMedicine.Click += new System.EventHandler(this.btnAddMedicine_Click);
-            // 
-            // btnEditMedicine
-            // 
             this.btnEditMedicine.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(112)))), ((int)(((byte)(186)))));
             this.btnEditMedicine.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.btnEditMedicine.Location = new System.Drawing.Point(1137, 141);
@@ -77,9 +65,6 @@
             this.btnEditMedicine.Text = "Edit";
             this.btnEditMedicine.UseVisualStyleBackColor = false;
             this.btnEditMedicine.Click += new System.EventHandler(this.btnEditMedicine_Click);
-            // 
-            // btnDeleteMedicine
-            // 
             this.btnDeleteMedicine.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
             this.btnDeleteMedicine.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.btnDeleteMedicine.Location = new System.Drawing.Point(1231, 141);
@@ -90,9 +75,6 @@
             this.btnDeleteMedicine.Text = "Delete";
             this.btnDeleteMedicine.UseVisualStyleBackColor = false;
             this.btnDeleteMedicine.Click += new System.EventHandler(this.btnDeleteMedicine_Click);
-            // 
-            // dgvMedicines
-            // 
             this.dgvMedicines.AllowUserToAddRows = false;
             this.dgvMedicines.AllowUserToDeleteRows = false;
             this.dgvMedicines.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -109,9 +91,6 @@
             this.dgvMedicines.Size = new System.Drawing.Size(1276, 287);
             this.dgvMedicines.TabIndex = 5;
             this.dgvMedicines.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvMedicines_CellContentClick);
-            // 
-            // label1
-            // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.RoyalBlue;
@@ -120,9 +99,6 @@
             this.label1.Size = new System.Drawing.Size(220, 25);
             this.label1.TabIndex = 6;
             this.label1.Text = "Pharmacy Management";
-            // 
-            // label2
-            // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.Navy;
@@ -131,9 +107,6 @@
             this.label2.Size = new System.Drawing.Size(177, 45);
             this.label2.TabIndex = 7;
             this.label2.Text = "Medicines";
-            // 
-            // MedicinesForm
-            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;

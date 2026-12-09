@@ -104,7 +104,6 @@ namespace PharmaCore.Server
                           .ConfigureAwait(false);
                 log.Add("Server stopped");
                 await log.FinishAsync().ConfigureAwait(false);
-                // The form disposes the token source after this task ends.
             }
         }
 

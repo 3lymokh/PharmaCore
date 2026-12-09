@@ -56,7 +56,7 @@ namespace PharmaCore
             {
                 switch (_iconType)
                 {
-                    case NavIconType.Overview: //home
+                    case NavIconType.Overview:
                         float hw = s * 0.34f;
                         float hh = s * 0.28f;
                         float top = cy - s * 0.34f;
@@ -70,7 +70,7 @@ namespace PharmaCore
                         g.DrawLine(pen, cx - hw, bot, cx + hw, bot);
                         break;
 
-                    case NavIconType.Medicines: // كبسولة مائلة
+                    case NavIconType.Medicines:
                         var state = g.Save();
                         g.TranslateTransform(cx, cy);
                         g.RotateTransform(-45f);
@@ -82,7 +82,7 @@ namespace PharmaCore
                         g.Restore(state);
                         break;
 
-                    case NavIconType.Sales: // بطاقه
+                    case NavIconType.Sales:
                         float rw = s * 0.58f;
                         float rh = s * 0.52f;
                         float rx = cx - rw / 2f;
@@ -92,7 +92,7 @@ namespace PharmaCore
                         g.DrawLine(pen, rx + s * 0.12f, ry + rh * 0.65f, rx + rw * 0.65f, ry + rh * 0.65f);
                         break;
 
-                    case NavIconType.Customers: // شخصين
+                    case NavIconType.Customers:
                         float r1 = s * 0.12f;
                         g.DrawEllipse(pen, cx - s * 0.14f - r1, cy - s * 0.24f - r1, r1 * 2f, r1 * 2f);
                         g.DrawArc(pen, cx - s * 0.34f, cy - s * 0.02f, s * 0.40f, s * 0.34f, 180f, 180f);
@@ -102,14 +102,14 @@ namespace PharmaCore
                         g.DrawArc(pen, cx + s * 0.03f, cy + s * 0.03f, s * 0.30f, s * 0.26f, 200f, 140f);
                         break;
 
-                    case NavIconType.Suppliers: // مبنى/موردين
+                    case NavIconType.Suppliers:
                         float baseLine = cy + s * 0.30f;
                         g.DrawLine(pen, cx - s * 0.32f, baseLine, cx + s * 0.32f, baseLine);
                         g.DrawRectangle(pen, cx - s * 0.24f, cy - s * 0.26f, s * 0.22f, s * 0.56f);
                         g.DrawRectangle(pen, cx - s * 0.02f, cy - s * 0.04f, s * 0.24f, s * 0.34f);
                         break;
 
-                    case NavIconType.Reports: // تقارير (بطاقات وأسطر)
+                    case NavIconType.Reports:
                         g.DrawRectangle(pen, cx - s * 0.30f, cy - s * 0.28f, s * 0.22f, s * 0.22f);
                         g.DrawRectangle(pen, cx - s * 0.30f, cy + s * 0.04f, s * 0.22f, s * 0.24f);
                         g.DrawLine(pen, cx + s * 0.02f, cy - s * 0.22f, cx + s * 0.30f, cy - s * 0.22f);
@@ -118,7 +118,7 @@ namespace PharmaCore
                         g.DrawLine(pen, cx + s * 0.02f, cy + s * 0.24f, cx + s * 0.22f, cy + s * 0.24f);
                         break;
 
-                    case NavIconType.Settings: // ترس
+                    case NavIconType.Settings:
                         float outerR = s * 0.25f;
                         float innerR = s * 0.10f;
                         g.DrawEllipse(pen, cx - outerR, cy - outerR, outerR * 2f, outerR * 2f);

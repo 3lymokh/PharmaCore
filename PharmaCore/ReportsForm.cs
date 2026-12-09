@@ -39,7 +39,6 @@ namespace PharmaCore
                 Anchor = AnchorStyles.Left
             };
 
-            // زحزح النصوص (Labels) لليمين عشان متدخلش فوق الأيقونة
             int shiftX = iconSize + 12;
             foreach (Control ctrl in card.Controls)
             {

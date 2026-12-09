@@ -58,20 +58,20 @@ namespace PharmaCore
             switch (_iconType)
             {
                 case StatIconType.Expired:
-                    bg = Color.FromArgb(254, 226, 226); // أحمر فاتح
-                    fg = Color.FromArgb(220, 38, 38);  // أحمر
+                    bg = Color.FromArgb(254, 226, 226);
+                    fg = Color.FromArgb(220, 38, 38);
                     break;
                 case StatIconType.LowStock:
-                    bg = Color.FromArgb(254, 243, 199); // أصفر/برتقالي فاتح
-                    fg = Color.FromArgb(217, 119, 6);  // كهرماني/بني دافئ
+                    bg = Color.FromArgb(254, 243, 199);
+                    fg = Color.FromArgb(217, 119, 6);
                     break;
                 case StatIconType.ExpiringSoon:
-                    bg = Color.FromArgb(204, 251, 241); // سماوي/فيروزي فاتح
-                    fg = Color.FromArgb(13, 148, 136); // فيروزي
+                    bg = Color.FromArgb(204, 251, 241);
+                    fg = Color.FromArgb(13, 148, 136);
                     break;
-                default: // Sales
-                    bg = Color.FromArgb(219, 234, 254); // أزرق فاتح
-                    fg = Color.FromArgb(37, 99, 235);  // أزرق
+                default:
+                    bg = Color.FromArgb(219, 234, 254);
+                    fg = Color.FromArgb(37, 99, 235);
                     break;
             }
 

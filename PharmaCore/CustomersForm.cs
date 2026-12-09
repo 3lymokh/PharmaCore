@@ -170,7 +170,6 @@ namespace PharmaCore
 
         private void CustomersForm_Load_1(object sender, EventArgs e)
         {
-            // Customers are loaded in the constructor.
         }
 
         private void txtCustomerName_TextChanged(object sender, EventArgs e)

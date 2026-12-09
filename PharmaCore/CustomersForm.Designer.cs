@@ -33,9 +33,6 @@
             this.cardPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).BeginInit();
             this.SuspendLayout();
-            // 
-            // txtCustomerName
-            // 
             this.txtCustomerName.BackColor = System.Drawing.Color.White;
             this.txtCustomerName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCustomerName.Cursor = System.Windows.Forms.Cursors.Default;
@@ -47,9 +44,6 @@
             this.txtCustomerName.Size = new System.Drawing.Size(552, 39);
             this.txtCustomerName.TabIndex = 0;
             this.txtCustomerName.TextChanged += new System.EventHandler(this.txtCustomerName_TextChanged);
-            // 
-            // txtPhone
-            // 
             this.txtPhone.BackColor = System.Drawing.Color.White;
             this.txtPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPhone.Cursor = System.Windows.Forms.Cursors.Default;
@@ -61,9 +55,6 @@
             this.txtPhone.Size = new System.Drawing.Size(552, 39);
             this.txtPhone.TabIndex = 1;
             this.txtPhone.MaskInputRejected += new System.Windows.Forms.MaskInputRejectedEventHandler(this.txtPhone_MaskInputRejected);
-            // 
-            // cardPanel
-            // 
             this.cardPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -82,9 +73,6 @@
             this.cardPanel.Size = new System.Drawing.Size(1293, 275);
             this.cardPanel.TabIndex = 2;
             this.cardPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.cardPanel_Paint);
-            // 
-            // label1
-            // 
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(98)))), ((int)(((byte)(125)))), ((int)(((byte)(152)))));
@@ -93,9 +81,6 @@
             this.label1.Size = new System.Drawing.Size(53, 20);
             this.label1.TabIndex = 7;
             this.label1.Text = "Phone";
-            // 
-            // lblPhone
-            // 
             this.lblPhone.AutoSize = true;
             this.lblPhone.BackColor = System.Drawing.Color.Transparent;
             this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(98)))), ((int)(((byte)(125)))), ((int)(((byte)(152)))));
@@ -104,9 +89,6 @@
             this.lblPhone.Size = new System.Drawing.Size(0, 20);
             this.lblPhone.TabIndex = 6;
             this.lblPhone.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // lblName
-            // 
             this.lblName.AutoSize = true;
             this.lblName.BackColor = System.Drawing.Color.Transparent;
             this.lblName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(98)))), ((int)(((byte)(125)))), ((int)(((byte)(152)))));
@@ -115,9 +97,6 @@
             this.lblName.Size = new System.Drawing.Size(51, 20);
             this.lblName.TabIndex = 5;
             this.lblName.Text = "Name";
-            // 
-            // btnDeleteCustomer
-            // 
             this.btnDeleteCustomer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnDeleteCustomer.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnDeleteCustomer.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
@@ -132,9 +111,6 @@
             this.btnDeleteCustomer.Text = "Delete";
             this.btnDeleteCustomer.UseVisualStyleBackColor = true;
             this.btnDeleteCustomer.Click += new System.EventHandler(this.btnDeleteCustomer_Click);
-            // 
-            // dgvCustomers
-            // 
             this.dgvCustomers.AllowUserToAddRows = false;
             this.dgvCustomers.BackgroundColor = System.Drawing.Color.White;
             this.dgvCustomers.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
@@ -169,9 +145,6 @@
             this.dgvCustomers.Size = new System.Drawing.Size(1116, 61);
             this.dgvCustomers.TabIndex = 3;
             this.dgvCustomers.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
-            // 
-            // btnSaveCustomer
-            // 
             this.btnSaveCustomer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnSaveCustomer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(111)))), ((int)(((byte)(191)))));
             this.btnSaveCustomer.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -187,9 +160,6 @@
             this.btnSaveCustomer.Text = "Save";
             this.btnSaveCustomer.UseVisualStyleBackColor = false;
             this.btnSaveCustomer.Click += new System.EventHandler(this.btnSaveCustomer_Click);
-            // 
-            // lblSubtitle
-            // 
             this.lblSubtitle.AutoSize = true;
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSubtitle.ForeColor = System.Drawing.Color.RoyalBlue;
@@ -198,9 +168,6 @@
             this.lblSubtitle.Size = new System.Drawing.Size(275, 28);
             this.lblSubtitle.TabIndex = 3;
             this.lblSubtitle.Text = "PHARMACY MANAGEMENT";
-            // 
-            // lblTitle
-            // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.Navy;
@@ -209,9 +176,6 @@
             this.lblTitle.Size = new System.Drawing.Size(189, 46);
             this.lblTitle.TabIndex = 4;
             this.lblTitle.Text = "Customers";
-            // 
-            // CustomersForm
-            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));

@@ -62,9 +62,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvExpiring)).BeginInit();
             this.pnlExpiringSoon.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // lblPageSubtitle
-            // 
             this.lblPageSubtitle.AutoSize = true;
             this.lblPageSubtitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPageSubtitle.ForeColor = System.Drawing.Color.RoyalBlue;
@@ -73,9 +70,6 @@
             this.lblPageSubtitle.Size = new System.Drawing.Size(275, 28);
             this.lblPageSubtitle.TabIndex = 3;
             this.lblPageSubtitle.Text = "\tPHARMACY MANAGEMENT";
-            // 
-            // lblPageTitle
-            // 
             this.lblPageTitle.AutoSize = true;
             this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPageTitle.ForeColor = System.Drawing.Color.MidnightBlue;
@@ -84,9 +78,6 @@
             this.lblPageTitle.Size = new System.Drawing.Size(139, 46);
             this.lblPageTitle.TabIndex = 4;
             this.lblPageTitle.Text = "Reports";
-            // 
-            // pnlTotalSales
-            // 
             this.pnlTotalSales.BackColor = System.Drawing.Color.White;
             this.pnlTotalSales.Controls.Add(this.lblTotalSalesValue);
             this.pnlTotalSales.Controls.Add(this.lblTotalSalesTitle);
@@ -95,9 +86,6 @@
             this.pnlTotalSales.Name = "pnlTotalSales";
             this.pnlTotalSales.Size = new System.Drawing.Size(296, 98);
             this.pnlTotalSales.TabIndex = 5;
-            // 
-            // lblTotalSalesValue
-            // 
             this.lblTotalSalesValue.AutoSize = true;
             this.lblTotalSalesValue.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalSalesValue.Location = new System.Drawing.Point(11, 37);
@@ -105,9 +93,6 @@
             this.lblTotalSalesValue.Size = new System.Drawing.Size(94, 41);
             this.lblTotalSalesValue.TabIndex = 1;
             this.lblTotalSalesValue.Text = "$0.00";
-            // 
-            // lblTotalSalesTitle
-            // 
             this.lblTotalSalesTitle.AutoSize = true;
             this.lblTotalSalesTitle.ForeColor = System.Drawing.Color.Gray;
             this.lblTotalSalesTitle.Location = new System.Drawing.Point(15, 14);
@@ -115,18 +100,12 @@
             this.lblTotalSalesTitle.Size = new System.Drawing.Size(76, 16);
             this.lblTotalSalesTitle.TabIndex = 0;
             this.lblTotalSalesTitle.Text = "Total Sales";
-            // 
-            // panel4
-            // 
             this.panel4.BackColor = System.Drawing.Color.ForestGreen;
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel4.Location = new System.Drawing.Point(2, 1);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(294, 3);
             this.panel4.TabIndex = 10;
-            // 
-            // pnlExpired
-            // 
             this.pnlExpired.BackColor = System.Drawing.Color.White;
             this.pnlExpired.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlExpired.Controls.Add(this.lblExpiredValue);
@@ -135,9 +114,6 @@
             this.pnlExpired.Name = "pnlExpired";
             this.pnlExpired.Size = new System.Drawing.Size(296, 98);
             this.pnlExpired.TabIndex = 6;
-            // 
-            // lblExpiredValue
-            // 
             this.lblExpiredValue.AutoSize = true;
             this.lblExpiredValue.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpiredValue.Location = new System.Drawing.Point(10, 37);
@@ -145,9 +121,6 @@
             this.lblExpiredValue.Size = new System.Drawing.Size(35, 41);
             this.lblExpiredValue.TabIndex = 2;
             this.lblExpiredValue.Text = "0";
-            // 
-            // label1
-            // 
             this.label1.AutoSize = true;
             this.label1.ForeColor = System.Drawing.Color.Gray;
             this.label1.Location = new System.Drawing.Point(14, 14);
@@ -155,9 +128,6 @@
             this.label1.Size = new System.Drawing.Size(53, 16);
             this.label1.TabIndex = 1;
             this.label1.Text = "Expired";
-            // 
-            // pnlLowStock
-            // 
             this.pnlLowStock.BackColor = System.Drawing.Color.White;
             this.pnlLowStock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlLowStock.Controls.Add(this.lblLowStockValue);
@@ -166,9 +136,6 @@
             this.pnlLowStock.Name = "pnlLowStock";
             this.pnlLowStock.Size = new System.Drawing.Size(296, 96);
             this.pnlLowStock.TabIndex = 7;
-            // 
-            // lblLowStockValue
-            // 
             this.lblLowStockValue.AutoSize = true;
             this.lblLowStockValue.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLowStockValue.Location = new System.Drawing.Point(10, 37);
@@ -176,9 +143,6 @@
             this.lblLowStockValue.Size = new System.Drawing.Size(35, 41);
             this.lblLowStockValue.TabIndex = 3;
             this.lblLowStockValue.Text = "1";
-            // 
-            // label3
-            // 
             this.label3.AutoSize = true;
             this.label3.ForeColor = System.Drawing.Color.Gray;
             this.label3.Location = new System.Drawing.Point(14, 14);
@@ -186,9 +150,6 @@
             this.label3.Size = new System.Drawing.Size(68, 16);
             this.label3.TabIndex = 2;
             this.label3.Text = "Low Stock";
-            // 
-            // pnlSalesCard
-            // 
             this.pnlSalesCard.BackColor = System.Drawing.Color.White;
             this.pnlSalesCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlSalesCard.Controls.Add(this.dgvSales);
@@ -197,9 +158,6 @@
             this.pnlSalesCard.Name = "pnlSalesCard";
             this.pnlSalesCard.Size = new System.Drawing.Size(1335, 204);
             this.pnlSalesCard.TabIndex = 8;
-            // 
-            // dgvSales
-            // 
             this.dgvSales.AllowUserToAddRows = false;
             this.dgvSales.AllowUserToDeleteRows = false;
             this.dgvSales.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -218,33 +176,21 @@
             this.dgvSales.RowTemplate.Height = 24;
             this.dgvSales.Size = new System.Drawing.Size(456, 165);
             this.dgvSales.TabIndex = 2;
-            // 
-            // colSaleID
-            // 
             this.colSaleID.DataPropertyName = "ID";
             this.colSaleID.HeaderText = "ID";
             this.colSaleID.MinimumWidth = 6;
             this.colSaleID.Name = "colSaleID";
             this.colSaleID.ReadOnly = true;
-            // 
-            // colSaleDate
-            // 
             this.colSaleDate.DataPropertyName = "DATE";
             this.colSaleDate.HeaderText = "DATE";
             this.colSaleDate.MinimumWidth = 6;
             this.colSaleDate.Name = "colSaleDate";
             this.colSaleDate.ReadOnly = true;
-            // 
-            // colSaleTotal
-            // 
             this.colSaleTotal.DataPropertyName = "TOTAL";
             this.colSaleTotal.HeaderText = "TOTAL";
             this.colSaleTotal.MinimumWidth = 6;
             this.colSaleTotal.Name = "colSaleTotal";
             this.colSaleTotal.ReadOnly = true;
-            // 
-            // lblSalesTitle
-            // 
             this.lblSalesTitle.AutoSize = true;
             this.lblSalesTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSalesTitle.ForeColor = System.Drawing.Color.MidnightBlue;
@@ -253,9 +199,6 @@
             this.lblSalesTitle.Size = new System.Drawing.Size(58, 28);
             this.lblSalesTitle.TabIndex = 1;
             this.lblSalesTitle.Text = "Sales";
-            // 
-            // panel3
-            // 
             this.panel3.BackColor = System.Drawing.Color.White;
             this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel3.Controls.Add(this.dgvExpiring);
@@ -264,9 +207,6 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(648, 330);
             this.panel3.TabIndex = 9;
-            // 
-            // dgvExpiring
-            // 
             this.dgvExpiring.AllowUserToAddRows = false;
             this.dgvExpiring.AllowUserToDeleteRows = false;
             this.dgvExpiring.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -286,41 +226,26 @@
             this.dgvExpiring.RowTemplate.Height = 24;
             this.dgvExpiring.Size = new System.Drawing.Size(616, 232);
             this.dgvExpiring.TabIndex = 2;
-            // 
-            // colMedicineName
-            // 
             this.colMedicineName.DataPropertyName = "NAME";
             this.colMedicineName.HeaderText = "NAME";
             this.colMedicineName.MinimumWidth = 6;
             this.colMedicineName.Name = "colMedicineName";
             this.colMedicineName.ReadOnly = true;
-            // 
-            // colMedicineQuantity
-            // 
             this.colMedicineQuantity.DataPropertyName = "QUANTITY";
             this.colMedicineQuantity.HeaderText = "QUANTITY";
             this.colMedicineQuantity.MinimumWidth = 6;
             this.colMedicineQuantity.Name = "colMedicineQuantity";
             this.colMedicineQuantity.ReadOnly = true;
-            // 
-            // colExpiryDate
-            // 
             this.colExpiryDate.DataPropertyName = "EXPIRY DATE";
             this.colExpiryDate.HeaderText = "EXPIRY DATE";
             this.colExpiryDate.MinimumWidth = 6;
             this.colExpiryDate.Name = "colExpiryDate";
             this.colExpiryDate.ReadOnly = true;
-            // 
-            // colMedicineStatus
-            // 
             this.colMedicineStatus.DataPropertyName = "STATUS";
             this.colMedicineStatus.HeaderText = "STATUS";
             this.colMedicineStatus.MinimumWidth = 6;
             this.colMedicineStatus.Name = "colMedicineStatus";
             this.colMedicineStatus.ReadOnly = true;
-            // 
-            // pnlExpiringCard
-            // 
             this.pnlExpiringCard.AutoSize = true;
             this.pnlExpiringCard.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlExpiringCard.ForeColor = System.Drawing.Color.MidnightBlue;
@@ -329,27 +254,18 @@
             this.pnlExpiringCard.Size = new System.Drawing.Size(183, 28);
             this.pnlExpiringCard.TabIndex = 1;
             this.pnlExpiringCard.Text = "Expiring Medicines";
-            // 
-            // panel5
-            // 
             this.panel5.BackColor = System.Drawing.Color.Red;
             this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel5.Location = new System.Drawing.Point(387, 186);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(294, 3);
             this.panel5.TabIndex = 11;
-            // 
-            // panel6
-            // 
             this.panel6.BackColor = System.Drawing.Color.DarkOrange;
             this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel6.Location = new System.Drawing.Point(733, 186);
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(294, 3);
             this.panel6.TabIndex = 11;
-            // 
-            // pnlExpiringSoon
-            // 
             this.pnlExpiringSoon.BackColor = System.Drawing.Color.White;
             this.pnlExpiringSoon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlExpiringSoon.Controls.Add(this.lblExpiringSoonValue);
@@ -358,9 +274,6 @@
             this.pnlExpiringSoon.Name = "pnlExpiringSoon";
             this.pnlExpiringSoon.Size = new System.Drawing.Size(296, 98);
             this.pnlExpiringSoon.TabIndex = 13;
-            // 
-            // lblExpiringSoonValue
-            // 
             this.lblExpiringSoonValue.AutoSize = true;
             this.lblExpiringSoonValue.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpiringSoonValue.Location = new System.Drawing.Point(10, 37);
@@ -368,9 +281,6 @@
             this.lblExpiringSoonValue.Size = new System.Drawing.Size(35, 41);
             this.lblExpiringSoonValue.TabIndex = 3;
             this.lblExpiringSoonValue.Text = "1";
-            // 
-            // label4
-            // 
             this.label4.AutoSize = true;
             this.label4.ForeColor = System.Drawing.Color.Gray;
             this.label4.Location = new System.Drawing.Point(14, 14);
@@ -378,18 +288,12 @@
             this.label4.Size = new System.Drawing.Size(90, 16);
             this.label4.TabIndex = 2;
             this.label4.Text = "Expiring Soon";
-            // 
-            // panel8
-            // 
             this.panel8.BackColor = System.Drawing.Color.OrangeRed;
             this.panel8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel8.Location = new System.Drawing.Point(1075, 185);
             this.panel8.Name = "panel8";
             this.panel8.Size = new System.Drawing.Size(294, 3);
             this.panel8.TabIndex = 12;
-            // 
-            // btnRefresh
-            //
             this.btnRefresh.BackColor = System.Drawing.SystemColors.HotTrack;
             this.btnRefresh.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRefresh.ForeColor = System.Drawing.Color.White;
@@ -400,9 +304,6 @@
             this.btnRefresh.Text = "Refresh";
             this.btnRefresh.UseVisualStyleBackColor = false;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
-            //
-            // btnCancel
-            //
             this.btnCancel.BackColor = System.Drawing.Color.White;
             this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.ForeColor = System.Drawing.Color.Red;
@@ -413,16 +314,10 @@
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
-            //
-            // Bar
-            //
             this.Bar.Location = new System.Drawing.Point(332, 118);
             this.Bar.Name = "Bar";
             this.Bar.Size = new System.Drawing.Size(232, 35);
             this.Bar.TabIndex = 16;
-            //
-            // lblStatus
-            //
             this.lblStatus.AutoSize = true;
             this.lblStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatus.Location = new System.Drawing.Point(591, 125);
@@ -430,9 +325,6 @@
             this.lblStatus.Size = new System.Drawing.Size(61, 20);
             this.lblStatus.TabIndex = 17;
             this.lblStatus.Text = "Ready";
-            //
-            // salesChart
-            //
             this.salesChart.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.salesChart.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.salesChart.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
@@ -442,9 +334,6 @@
             this.salesChart.Size = new System.Drawing.Size(647, 330);
             this.salesChart.TabIndex = 12;
             this.salesChart.Title = "Sales - Last 7 Days";
-            //
-            // ReportsForm
-            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
