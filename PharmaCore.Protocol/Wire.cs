@@ -11,7 +11,18 @@ namespace PharmaCore.Protocol
     public static class Wire
     {
         private const int MaxBytes = 4096;
+        public const string NoticePrefix = "NOTICE|";
         private static readonly Encoding Utf8 = new UTF8Encoding(false, true);
+
+        public static string CreateNotice(string message)
+        {
+            if (string.IsNullOrWhiteSpace(message))
+                throw new ArgumentException("Enter a stock announcement.");
+            string frame = NoticePrefix + message.Trim();
+            if (Utf8.GetByteCount(frame) > MaxBytes)
+                throw new ArgumentException("Announcement exceeds the 4096-byte frame limit.");
+            return frame;
+        }
 
         public static async Task SendAsync(NetworkStream stream,
             SemaphoreSlim writeGate, string text, CancellationToken token)

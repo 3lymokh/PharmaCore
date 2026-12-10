@@ -35,6 +35,10 @@ Both executables use the connection string named `Pharma`. If your SQL Server in
 
 For computers on the same LAN, bind the server to its local network IP and enter that IP on each client. Use the same TCP port on both sides and allow inbound connections to it on the server's private-network firewall. Configure each pharmacy application to reach the same SQL database for sign-in and its other pharmacy screens.
 
+### Broadcast a stock announcement
+
+With at least one branch connected, enter a message in **Stock announcement** on the server and click **Broadcast**. Each currently connected branch sees **Stock announcement:** followed by the message in its history, even while idle. Clients can continue using **Get stock** on the same connection. The server log records how many connections were successfully written to. Branches that connect later receive future announcements.
+
 ## Background reports and network operations
 
 **Reports** reads sales and expiry data asynchronously. A background task calculates the daily sales totals. The progress bar shows activity during the SQL reads and a percentage as sales rows are processed. **Cancel** stops the current operation and **Refresh** starts a new one. The screen updates its tables and chart on the WinForms UI thread.

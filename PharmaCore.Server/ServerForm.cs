@@ -17,6 +17,9 @@ namespace PharmaCore.Server
         private readonly Button start = new Button { Text = "Start" };
         private readonly Button stop = new Button { Text = "Stop" };
         private readonly Label status = new Label { AutoSize = true };
+        private readonly TextBox announcement = new TextBox { Dock = DockStyle.Fill };
+        private readonly Button broadcast = new Button { Text = "Broadcast", AutoSize = true };
+        private bool broadcasting;
         private readonly ListBox clients = new ListBox { Dock = DockStyle.Fill };
         private readonly ListBox history = new ListBox {
             Dock = DockStyle.Fill, HorizontalScrollbar = true };
@@ -35,25 +38,40 @@ namespace PharmaCore.Server
                 port, start, stop, status
             });
 
+            var noticeRow = new TableLayoutPanel {
+                Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1
+            };
+            noticeRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            noticeRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            noticeRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            noticeRow.Controls.Add(new Label { Text = "Stock announcement",
+                                               AutoSize = true }, 0, 0);
+            noticeRow.Controls.Add(announcement, 1, 0);
+            noticeRow.Controls.Add(broadcast, 2, 0);
+
             var grid = new TableLayoutPanel {
-                Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 5,
+                Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6,
                 Padding = new Padding(8)
             };
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 55));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 24));
             grid.RowStyles.Add(new RowStyle(SizeType.Percent, 30));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 24));
             grid.RowStyles.Add(new RowStyle(SizeType.Percent, 70));
             grid.Controls.Add(row, 0, 0);
             grid.Controls.Add(new Label { Text = "Connected clients",
                                           AutoSize = true }, 0, 1);
             grid.Controls.Add(clients, 0, 2);
-            grid.Controls.Add(new Label { Text = "Server log" }, 0, 3);
-            grid.Controls.Add(history, 0, 4);
+            grid.Controls.Add(noticeRow, 0, 3);
+            grid.Controls.Add(new Label { Text = "Server log" }, 0, 4);
+            grid.Controls.Add(history, 0, 5);
             Controls.Add(grid);
             SetRunning(false);
             start.Click += async (s, e) => await StartAsync();
             stop.Click += async (s, e) => await StopAsync();
+            broadcast.Click += async (s, e) => await BroadcastAsync();
+            announcement.TextChanged += (s, e) => UpdateBroadcastButton();
             FormClosing += ClosingAsync;
         }
 
@@ -61,7 +79,36 @@ namespace PharmaCore.Server
         {
             host.Enabled = port.Enabled = start.Enabled = !running && !closing;
             stop.Enabled = running && !closing;
+            announcement.Enabled = running && !closing;
+            UpdateBroadcastButton();
             status.Text = running ? "Listening" : "Stopped";
+        }
+
+        private void UpdateBroadcastButton()
+        {
+            broadcast.Enabled = stop.Enabled && !broadcasting && clients.Items.Count > 0 &&
+                                !string.IsNullOrWhiteSpace(announcement.Text);
+        }
+
+        private async Task BroadcastAsync()
+        {
+            var owner = current;
+            if (owner == null || !broadcast.Enabled) return;
+            string message = announcement.Text;
+            broadcasting = true;
+            UpdateBroadcastButton();
+            try
+            {
+                int sent = await owner.BroadcastAsync(message);
+                if (sent > 0 && current == owner && announcement.Text == message)
+                    announcement.Clear();
+            }
+            catch (Exception ex) { Append("Broadcast: " + ex.Message); }
+            finally
+            {
+                broadcasting = false;
+                UpdateBroadcastButton();
+            }
         }
 
         private void Append(string line)
@@ -93,6 +140,7 @@ namespace PharmaCore.Server
                     Append(line);
                     clients.Items.Clear();
                     clients.Items.AddRange(owner.ClientNames());
+                    UpdateBroadcastButton();
                 });
                 owner = new StockServer(address, (int)port.Value,
                                         entry.ConnectionString, events);
@@ -126,6 +174,8 @@ namespace PharmaCore.Server
             var owner = current;
             if (owner == null) return;
             stop.Enabled = false;
+            announcement.Enabled = false;
+            UpdateBroadcastButton();
             status.Text = "Stopping";
             try
             {

@@ -18,6 +18,9 @@ namespace PharmaCore.Server
             internal readonly Guid Id = Guid.NewGuid();
             internal readonly TcpClient Client;
             internal readonly string Address;
+            internal readonly NetworkStream Stream;
+            internal bool Disconnecting;
+            internal Task NoticeDone = Task.CompletedTask;
             internal readonly SemaphoreSlim Gate = new SemaphoreSlim(1, 1);
             internal readonly TaskCompletionSource<bool> Done =
                 new TaskCompletionSource<bool>(
@@ -27,6 +30,7 @@ namespace PharmaCore.Server
             {
                 Client = client;
                 Address = client.Client.RemoteEndPoint.ToString();
+                Stream = client.GetStream();
             }
         }
 
@@ -61,8 +65,55 @@ namespace PharmaCore.Server
         internal string[] ClientNames()
         {
             lock (sync)
-                return active.Values.Select(x => x.Address + "  " +
+                return active.Values.Where(x => !x.Disconnecting).Select(x => x.Address + "  " +
                     x.Id.ToString("N").Substring(0, 8)).ToArray();
+        }
+
+        internal async Task<int> BroadcastAsync(string message)
+        {
+            string frame = Wire.CreateNotice(message);
+            var done = new TaskCompletionSource<bool>(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+            Session[] targets;
+            lock (sync)
+            {
+                if (stopping != 0) throw new InvalidOperationException("Server is stopping.");
+                targets = active.Values.Where(s => !s.Disconnecting).ToArray();
+                if (targets.Length == 0)
+                    throw new InvalidOperationException("No branches are connected.");
+                if (targets.Any(s => !s.NoticeDone.IsCompleted))
+                    throw new InvalidOperationException("A broadcast is already running.");
+                // Keep each write gate alive even if its client disconnects mid-broadcast.
+                foreach (var s in targets) s.NoticeDone = done.Task;
+            }
+            try
+            {
+                var results = await Task.WhenAll(targets.Select(s => SendNoticeAsync(s, frame)))
+                                        .ConfigureAwait(false);
+                int sent = results.Count(success => success);
+                log.Add("Broadcast sent to " + sent + "/" + targets.Length +
+                        " branches: " + frame.Substring(Wire.NoticePrefix.Length));
+                return sent;
+            }
+            finally { done.TrySetResult(true); }
+        }
+
+        private async Task<bool> SendNoticeAsync(Session s, string frame)
+        {
+            try
+            {
+                await Wire.SendAsync(s.Stream, s.Gate, frame, stop.Token)
+                          .ConfigureAwait(false);
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException || ex is SocketException ||
+                                       ex is ObjectDisposedException || ex is OperationCanceledException)
+            {
+                if (!stop.IsCancellationRequested)
+                    log.Add("Broadcast failed for " + s.Address + ": " + ex.Message);
+                s.Client.Close();
+                return false;
+            }
         }
 
         private int stopping;
@@ -118,7 +169,7 @@ namespace PharmaCore.Server
         {
             Session s;
             try { s = new Session(client); }
-            catch (SocketException ex)
+            catch (Exception ex) when (ex is SocketException || ex is InvalidOperationException)
             {
                 client.Close();
                 log.Add("Connection lost during accept: " + ex.Message);
@@ -134,7 +185,7 @@ namespace PharmaCore.Server
             var token = stop.Token;
             try
             {
-                using (var stream = s.Client.GetStream())
+                using (var stream = s.Stream)
                 {
                     while (!token.IsCancellationRequested)
                     {
@@ -173,7 +224,14 @@ namespace PharmaCore.Server
             }
             finally
             {
+                Task notice;
+                lock (sync)
+                {
+                    s.Disconnecting = true;
+                    notice = s.NoticeDone;
+                }
                 s.Client.Close();
+                await notice.ConfigureAwait(false);
                 s.Gate.Dispose();
                 lock (sync)
                 {

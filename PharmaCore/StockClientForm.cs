@@ -149,6 +149,8 @@ namespace PharmaCore
         }
         private static string Describe(string reply)
         {
+            if (reply.StartsWith(Wire.NoticePrefix, StringComparison.Ordinal))
+                return "Stock announcement: " + reply.Substring(Wire.NoticePrefix.Length);
             string[] f = reply.Split('|');
             if (reply == "ERR|DB") return "Stock database unavailable";
             if (reply == "ERR|BAD_REQUEST") return "Invalid stock request";
