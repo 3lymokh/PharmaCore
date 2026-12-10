@@ -10,6 +10,7 @@ namespace PharmaCore
     {
         private readonly Button btnBranch = new Button();
         private readonly SemaphoreSlim navigation = new SemaphoreSlim(1, 1);
+        private StockClientForm branchStock;
         private bool closing, allowClose;
 
         private void SetupBranchNavigation()
@@ -24,21 +25,33 @@ namespace PharmaCore
                                            btnSettings.Bottom + 18);
             pnlSidebar.Controls.Add(btnBranch);
             btnBranch.Click += async (s, e) =>
-                await NavigateAsync(btnBranch, () => new StockClientForm());
+                await NavigateAsync(btnBranch, GetBranchStock);
             FormClosing += DashboardClosing;
         }
 
-        private async Task ReleaseChildAsync()
+        private StockClientForm GetBranchStock()
+        {
+            if (branchStock == null) branchStock = new StockClientForm();
+            return branchStock;
+        }
+
+        private async Task LeavePageAsync()
         {
             var child = activeChild;
             if (child == null) return;
+            if (child == branchStock) child.Hide();
+            else await ClosePageAsync(child);
+            activeChild = null;
+        }
+
+        private static async Task ClosePageAsync(Form child)
+        {
             child.Enabled = false;
             try
             {
                 if (child is IAsyncScreen screen) await screen.StopAsync();
                 child.Close();
                 child.Dispose();
-                activeChild = null;
             }
             catch
             {
@@ -52,7 +65,9 @@ namespace PharmaCore
             if (closing || !navigation.Wait(0)) return;
             try
             {
-                await ReleaseChildAsync();
+                if (button == btnBranch && branchStock != null && activeChild == branchStock)
+                    return;
+                await LeavePageAsync();
                 if (closing) return;
                 if (create == null) ShowOverview();
                 else OpenChildForm(create());
@@ -73,7 +88,15 @@ namespace PharmaCore
             try
             {
                 await navigation.WaitAsync();
-                try { await ReleaseChildAsync(); }
+                try
+                {
+                    await LeavePageAsync();
+                    if (branchStock != null)
+                    {
+                        await ClosePageAsync(branchStock);
+                        branchStock = null;
+                    }
+                }
                 finally { navigation.Release(); }
                 allowClose = true;
                 BeginInvoke(new Action(Close));
