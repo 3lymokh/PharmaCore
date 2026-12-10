@@ -1,8 +1,11 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Drawing;
 using System.Net;
 using System.Net.Sockets;
+using System.Linq;
+using System.ServiceModel;
+using PharmaCore.Protocol;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -14,6 +17,12 @@ namespace PharmaCore.Server
             Text = "127.0.0.1", Width = 125 };
         private readonly NumericUpDown port = new NumericUpDown {
             Minimum = 1, Maximum = 65535, Value = 5050, Width = 75 };
+        private readonly NumericUpDown servicePort = new NumericUpDown {
+            Minimum = 1, Maximum = 65535, Value = 5051, Width = 75 };
+        private readonly ListBox pending = new ListBox { Dock = DockStyle.Fill, HorizontalScrollbar = true };
+        private readonly Button accept = new Button { Text = "Accept", Enabled = false };
+        private readonly Button reject = new Button { Text = "Reject", Enabled = false };
+        private ServiceHost pharmacy;
         private readonly Button start = new Button { Text = "Start" };
         private readonly Button stop = new Button { Text = "Stop" };
         private readonly Label status = new Label { AutoSize = true };
@@ -29,13 +38,14 @@ namespace PharmaCore.Server
 
         internal ServerForm()
         {
-            Text = "PharmaCore | Stock server";
+            Text = "PharmaCore | Pharmacy server";
             ClientSize = new Size(820, 540);
-            var row = new FlowLayoutPanel { Dock = DockStyle.Fill };
+            MinimumSize = new Size(320, 300);
+            var row = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
             row.Controls.AddRange(new Control[] {
-                new Label { Text = "Bind address", AutoSize = true },
-                host, new Label { Text = "Port", AutoSize = true },
-                port, start, stop, status
+                new Label { Text = "Stock bind IP", AutoSize = true },
+                host, new Label { Text = "Stock port", AutoSize = true },
+                port, new Label { Text = "Service port", AutoSize = true }, servicePort, start, stop, status
             });
 
             var noticeRow = new TableLayoutPanel {
@@ -50,22 +60,34 @@ namespace PharmaCore.Server
             noticeRow.Controls.Add(broadcast, 2, 0);
 
             var grid = new TableLayoutPanel {
-                Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6,
+                Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 8,
                 Padding = new Padding(8)
             };
-            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 55));
+            grid.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 24));
-            grid.RowStyles.Add(new RowStyle(SizeType.Percent, 30));
+            grid.RowStyles.Add(new RowStyle(SizeType.Percent, 20));
+            grid.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            grid.RowStyles.Add(new RowStyle(SizeType.Percent, 35));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 24));
-            grid.RowStyles.Add(new RowStyle(SizeType.Percent, 70));
+            grid.RowStyles.Add(new RowStyle(SizeType.Percent, 45));
             grid.Controls.Add(row, 0, 0);
-            grid.Controls.Add(new Label { Text = "Connected clients",
+            grid.Controls.Add(new Label { Text = "Connected stock clients",
                                           AutoSize = true }, 0, 1);
             grid.Controls.Add(clients, 0, 2);
-            grid.Controls.Add(noticeRow, 0, 3);
-            grid.Controls.Add(new Label { Text = "Server log" }, 0, 4);
-            grid.Controls.Add(history, 0, 5);
+            var review = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
+            review.Controls.AddRange(new Control[] {
+                new Label { Text = "Pending stock requests", AutoSize = true, Anchor = AnchorStyles.Left },
+                accept, reject
+            });
+            grid.Controls.Add(review, 0, 3);
+            grid.Controls.Add(pending, 0, 4);
+            grid.Controls.Add(noticeRow, 0, 5);
+            grid.Controls.Add(new Label { Text = "Server log" }, 0, 6);
+            grid.Controls.Add(history, 0, 7);
+            pending.SelectedIndexChanged += (s, e) => UpdateReviewButtons();
+            accept.Click += (s, e) => Decide(true);
+            reject.Click += (s, e) => Decide(false);
             Controls.Add(grid);
             SetRunning(false);
             start.Click += async (s, e) => await StartAsync();
@@ -75,9 +97,35 @@ namespace PharmaCore.Server
             FormClosing += ClosingAsync;
         }
 
+        private void Decide(bool approved)
+        {
+            var request = pending.SelectedItem as StockServer.StockRequest;
+            if (current == null || request == null) return;
+            current.Decide(request, approved);
+            RefreshPending();
+        }
+
+        private void UpdateReviewButtons()
+        {
+            accept.Enabled = reject.Enabled = stop.Enabled && pending.SelectedItem != null;
+        }
+
+        private void RefreshPending()
+        {
+            var requests = current.PendingRequests();
+            if (pending.Items.Cast<StockServer.StockRequest>().SequenceEqual(requests)) return;
+            var selected = pending.SelectedItem;
+            pending.BeginUpdate();
+            pending.Items.Clear();
+            pending.Items.AddRange(requests);
+            if (selected != null && pending.Items.Contains(selected)) pending.SelectedItem = selected;
+            pending.EndUpdate();
+            UpdateReviewButtons();
+        }
+
         private void SetRunning(bool running)
         {
-            host.Enabled = port.Enabled = start.Enabled = !running && !closing;
+            host.Enabled = port.Enabled = servicePort.Enabled = start.Enabled = !running && !closing;
             stop.Enabled = running && !closing;
             announcement.Enabled = running && !closing;
             UpdateBroadcastButton();
@@ -141,7 +189,17 @@ namespace PharmaCore.Server
                     clients.Items.Clear();
                     clients.Items.AddRange(owner.ClientNames());
                     UpdateBroadcastButton();
+                    RefreshPending();
                 });
+                if (servicePort.Value == port.Value)
+                    throw new InvalidOperationException("Choose different stock and service ports.");
+                var name = address.Equals(IPAddress.Any) || address.Equals(IPAddress.IPv6Any)
+                    ? Dns.GetHostName() : address.ToString();
+                pharmacy = new ServiceHost(typeof(PharmacyService));
+                pharmacy.AddServiceEndpoint(typeof(IPharmacy), PharmacyEndpoint.Binding(),
+                    PharmacyEndpoint.Address(name, (int)servicePort.Value));
+                pharmacy.Open();
+                Append("Pharmacy service listening on port " + servicePort.Value);
                 owner = new StockServer(address, (int)port.Value,
                                         entry.ConnectionString, events);
                 current = owner;
@@ -162,6 +220,9 @@ namespace PharmaCore.Server
             catch (Exception ex) { Append("Server error: " + ex.Message); }
             finally
             {
+                pharmacy?.Abort();
+                pharmacy = null;
+                pending.Items.Clear();
                 current = null;
                 owner?.Release();
                 clients.Items.Clear();
@@ -176,6 +237,7 @@ namespace PharmaCore.Server
             stop.Enabled = false;
             announcement.Enabled = false;
             UpdateBroadcastButton();
+            UpdateReviewButtons();
             status.Text = "Stopping";
             try
             {

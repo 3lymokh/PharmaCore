@@ -12,6 +12,12 @@
     <DebugSymbols Condition="'$(Configuration)'=='Debug'">true</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="IPharmacy.cs" />
+    <Compile Include="Models.cs" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Data" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Compile Include="Wire.cs" />

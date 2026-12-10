@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.IO;
@@ -13,6 +13,34 @@ namespace PharmaCore.Server
 {
     internal sealed class StockServer
     {
+        internal sealed class StockRequest
+        {
+            internal readonly string Address;
+            internal readonly int MedicineId;
+            internal readonly TaskCompletionSource<bool> Decision = new TaskCompletionSource<bool>(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+
+            internal StockRequest(string address, int id) { Address = address; MedicineId = id; }
+            public override string ToString() => Address + "    |    Medicine " + MedicineId;
+        }
+
+        private readonly List<StockRequest> pending = new List<StockRequest>();
+
+        internal StockRequest[] PendingRequests()
+        {
+            lock (sync) return pending.ToArray();
+        }
+
+        internal void Decide(StockRequest request, bool accepted)
+        {
+            lock (sync)
+            {
+                if (stop.IsCancellationRequested || !pending.Remove(request)) return;
+                log.Add((accepted ? "Accepted " : "Rejected ") + request);
+                request.Decision.TrySetResult(accepted);
+            }
+        }
+
         private sealed class Session
         {
             internal readonly Guid Id = Guid.NewGuid();
@@ -180,64 +208,98 @@ namespace PharmaCore.Server
             _ = HandleAsync(s);
         }
 
-        private async Task HandleAsync(Session s)
+        private async Task ReviewAsync(Session session, NetworkStream stream, int medicineId,
+            CancellationToken token)
         {
-            var token = stop.Token;
+            var request = new StockRequest(session.Address, medicineId);
+            lock (sync) pending.Add(request);
+            log.Add("Pending stock request " + request);
             try
             {
-                using (var stream = s.Stream)
+                using (token.Register(() => request.Decision.TrySetCanceled()))
                 {
-                    while (!token.IsCancellationRequested)
+                    bool accepted = await request.Decision.Task.ConfigureAwait(false);
+                    token.ThrowIfCancellationRequested();
+                    string reply = "REJECTED|" + medicineId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    if (accepted)
                     {
-                        string msg = await Wire.ReceiveAsync(stream, token)
-                                               .ConfigureAwait(false);
-                        if (msg == null) break;
-                        log.Add("Received " + s.Address + " " + msg);
-                        string reply;
                         try
                         {
-                            reply = await StockQuery.ReplyAsync(
-                                connectionString, msg, token)
+                            reply = await StockQuery.ReplyAsync(connectionString, medicineId, token)
                                 .ConfigureAwait(false);
                         }
                         catch (SqlException ex) when (!token.IsCancellationRequested)
                         {
-                            log.Add("Database error: " + ex.Message);
+                            log.Add("Stock database error: " + ex.Message);
                             reply = "ERR|DB";
                         }
-                        await Wire.SendAsync(stream, s.Gate, reply, token)
-                                  .ConfigureAwait(false);
-                        log.Add("Sent " + s.Address + " " + reply);
                     }
+                    await Wire.SendAsync(stream, session.Gate, reply, token).ConfigureAwait(false);
+                    log.Add("Sent " + session.Address + " " + reply);
                 }
             }
-
-            catch (IOException ex) when (!token.IsCancellationRequested)
-            {
-                log.Add("Stream error " + s.Address + ": " + ex.GetBaseException().Message);
-            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
             {
-                if (!token.IsCancellationRequested)
-                    log.Add("Connection error " + s.Address + ": " +
-                            ex.Message);
+                if (!token.IsCancellationRequested) log.Add("Stock request failed: " + ex.Message);
+                session.Client.Close();
             }
             finally
             {
-                Task notice;
-                lock (sync)
+                lock (sync) pending.Remove(request);
+            }
+        }
+
+        private async Task HandleAsync(Session s)
+        {
+            using (var sessionStop = CancellationTokenSource.CreateLinkedTokenSource(stop.Token))
+            {
+                var token = sessionStop.Token;
+                Task review = Task.CompletedTask;
+                try
                 {
-                    s.Disconnecting = true;
-                    notice = s.NoticeDone;
+                    using (var stream = s.Stream)
+                    {
+                        while (!token.IsCancellationRequested)
+                        {
+                            string msg = await Wire.ReceiveAsync(stream, token).ConfigureAwait(false);
+                            if (msg == null) break;
+                            int medicineId;
+                            if (!StockQuery.TryParse(msg, out medicineId))
+                                await Wire.SendAsync(stream, s.Gate, "ERR|BAD_REQUEST", token).ConfigureAwait(false);
+                            else if (!review.IsCompleted)
+                                await Wire.SendAsync(stream, s.Gate, "ERR|BUSY", token).ConfigureAwait(false);
+                            else
+                                review = ReviewAsync(s, stream, medicineId, token);
+                        }
+                    }
                 }
-                s.Client.Close();
-                await notice.ConfigureAwait(false);
-                s.Gate.Dispose();
-                lock (sync)
+                catch (IOException ex) when (!token.IsCancellationRequested)
                 {
-                    active.Remove(s.Id);
-                    log.Add("Disconnected " + s.Address);
-                    s.Done.TrySetResult(true);
+                    log.Add("Stream error " + s.Address + ": " + ex.GetBaseException().Message);
+                }
+                catch (Exception ex)
+                {
+                    if (!token.IsCancellationRequested) log.Add("Connection error " + s.Address + ": " + ex.Message);
+                }
+                finally
+                {
+                    Task notice;
+                    lock (sync)
+                    {
+                        s.Disconnecting = true;
+                        notice = s.NoticeDone;
+                    }
+                    sessionStop.Cancel();
+                    s.Client.Close();
+                    await Task.WhenAll(review, notice).ConfigureAwait(false);
+                    s.Gate.Dispose();
+                    lock (sync)
+                    {
+                        active.Remove(s.Id);
+                        log.Add("Disconnected " + s.Address);
+                        s.Done.TrySetResult(true);
+                    }
                 }
             }
         }

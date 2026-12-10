@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Windows.Forms;
 using System.Data;
@@ -12,6 +12,14 @@ namespace PharmaCore
         public AddMedicineForm(DataRowView row)
         {
             InitializeComponent();
+            PageLayout.FitWindow(this, 760, 540, 320, 300);
+            PageLayout.Attach(this, page =>
+            {
+                page.Fields(2, lblmedciine, txtMedicineName, lblCategory, cmbCategory,
+                    lblBatch, txtBatchNumber, lblQuantity, nudQuantity, lblUnit, nudUnitPrice,
+                    lblProduction, dtpProductionDate, lblExpiry, dtpExpiryDate, lblSupplier, cmbSupplier);
+                page.Row(btnSave, btnCancel);
+            }, maxWidth: 760);
             editingMedicine = row;
             txtMedicineName.MaxLength = 100;
             txtBatchNumber.MaxLength = 40;
@@ -21,10 +29,8 @@ namespace PharmaCore
             cmbSupplier.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSupplier.DisplayMember = "DisplayName";
             cmbSupplier.ValueMember = "Id";
-            Db.Run(() => {
-                cmbSupplier.DataSource = Db.Table(
-                    @"SELECT ID, COALESCE(Company, Name) AS DisplayName
-                      FROM dbo.Suppliers ORDER BY DisplayName,Id");
+            PharmacyClient.Run(() => {
+                cmbSupplier.DataSource = PharmacyClient.Service.SupplierChoices();
             });
             if (row != null) LoadExistingMedicine();
         }
@@ -59,10 +65,14 @@ namespace PharmaCore
                 MessageBox.Show("Check the price and the production/expiry dates.");
                 return;
             }
-            bool saved = Db.Run(() => Stock.Save(editingMedicine, name,
-                category, batch, (int)cmbSupplier.SelectedValue,
-                (int)nudQuantity.Value, nudUnitPrice.Value,
-                dtpProductionDate.Value, dtpExpiryDate.Value));
+            bool saved = PharmacyClient.Run(() => PharmacyClient.Service.SaveMedicine(new Protocol.MedicineEdit
+            {
+                Id = editingMedicine == null ? (int?)null : (int)editingMedicine["Id"],
+                Version = editingMedicine == null ? null : (byte[])editingMedicine["Version"],
+                Name = name, Category = category, Batch = batch, Supplier = (int)cmbSupplier.SelectedValue,
+                Quantity = (int)nudQuantity.Value, Price = nudUnitPrice.Value,
+                Produced = dtpProductionDate.Value.Date, Expires = dtpExpiryDate.Value.Date
+            }));
             if (saved) { DialogResult = DialogResult.OK; Close(); }
         }
 

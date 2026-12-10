@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,14 +12,20 @@ namespace PharmaCore
 {
     public partial class SettingsForm : Form
     {
-        private readonly string username;
-
-        public SettingsForm() : this("admin") { }
-
-        internal SettingsForm(string username)
+        public SettingsForm()
         {
-            this.username = username;
             InitializeComponent();
+            lblTitle.Visible = false;
+            PageLayout.Attach(pnlMain, page =>
+            {
+                page.Heading(lblPageSubtitle, lblPageTitle);
+                page.Group(pnlPasswordCard, card =>
+                {
+                    card.Fields(1, lblCurrentPassword, txtCurrentPassword, lblNewPassword, txtNewPassword,
+                        lblConfirmPassword, txtConfirmPassword);
+                    card.Row(btnSave);
+                });
+            }, maxWidth: 680);
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -67,7 +73,7 @@ namespace PharmaCore
                 return;
             }
 
-            if (!Db.Run(() => Accounts.ChangePassword(username, txtCurrentPassword.Text, txtNewPassword.Text)))
+            if (!PharmacyClient.Run(() => PharmacyClient.Service.ChangePassword(txtCurrentPassword.Text, txtNewPassword.Text)))
                 return;
 
             txtCurrentPassword.Clear();

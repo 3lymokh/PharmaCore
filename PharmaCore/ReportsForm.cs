@@ -9,54 +9,40 @@ namespace PharmaCore
         public ReportsForm()
         {
             InitializeComponent();
-            SetupStatCardsIcons();
+            SetupReportLayout();
             SetupReportTools();
         }
 
-        private void AddStatIconToCard(Control card, StatIconType iconType)
+        private void SetupReportLayout()
         {
-            if (card == null) return;
-
-            foreach (Control c in card.Controls)
+            Panel[] cards = { pnlTotalSales, pnlExpired, pnlLowStock, pnlExpiringSoon };
+            Label[] titles = { lblTotalSalesTitle, label1, label3, label4 };
+            Label[] values = { lblTotalSalesValue, lblExpiredValue, lblLowStockValue, lblExpiringSoonValue };
+            Panel[] accents = { panel4, panel5, panel6, panel8 };
+            StatIconType[] types = { StatIconType.Sales, StatIconType.Expired, StatIconType.LowStock, StatIconType.ExpiringSoon };
+            var icons = new StatIconBox[cards.Length];
+            for (int i = 0; i < cards.Length; i++)
             {
-                if (c is StatIconBox existing)
-                {
-                    existing.IconType = iconType;
-                    return;
-                }
+                cards[i].Controls.Add(accents[i]);
+                accents[i].Dock = DockStyle.Top;
+                icons[i] = new StatIconBox { IconType = types[i], BackColor = cards[i].BackColor };
+                cards[i].Controls.Add(icons[i]);
             }
-
-            int iconSize = Math.Max(36, Math.Min(52, card.Height - 36));
-            int leftMargin = 14;
-            int topMargin = (card.Height - iconSize) / 2;
-
-            var iconBox = new StatIconBox
+            lblStatus.AutoEllipsis = true;
+            salesChart.MinimumSize = Size.Empty;
+            PageLayout.Attach(this, page =>
             {
-                IconType = iconType,
-                BackColor = card.BackColor,
-                Size = new Size(iconSize, iconSize),
-                Location = new Point(leftMargin, topMargin),
-                Anchor = AnchorStyles.Left
-            };
-
-            int shiftX = iconSize + 12;
-            foreach (Control ctrl in card.Controls)
-            {
-                if (ctrl is Label)
-                {
-                    ctrl.Left += shiftX;
-                }
-            }
-
-            card.Controls.Add(iconBox);
-            iconBox.BringToFront();
-        }
-        private void SetupStatCardsIcons()
-        {
-            AddStatIconToCard(pnlTotalSales, StatIconType.Sales);
-            AddStatIconToCard(pnlExpired, StatIconType.Expired);
-            AddStatIconToCard(pnlLowStock, StatIconType.LowStock);
-            AddStatIconToCard(pnlExpiringSoon, StatIconType.ExpiringSoon);
+                page.Heading(lblPageSubtitle, lblPageTitle);
+                page.Row(btnRefresh, btnCancel, Bar);
+                page.Block(lblStatus);
+                page.Tiles(200, 86, cards);
+                for (int i = 0; i < cards.Length; i++)
+                    PageLayout.StatCard(cards[i], titles[i], values[i], icons[i]);
+                page.Tiles(320, 218, salesChart, panel3);
+                PageLayout.GridCard(panel3, pnlExpiringCard, dgvExpiring);
+                page.Fill(pnlSalesCard, 175);
+                PageLayout.GridCard(pnlSalesCard, lblSalesTitle, dgvSales);
+            });
         }
 
         private async void ReportsForm_Load(object sender, EventArgs e)

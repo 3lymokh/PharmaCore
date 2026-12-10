@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -43,7 +43,7 @@ namespace PharmaCore
                     btnCancel.Enabled = true;
                     Bar.Value = 0;
                     Bar.Style = ProgressBarStyle.Marquee;
-                    lblStatus.Text = "Reading database";
+                    lblStatus.Text = "Reading from server";
 
                     var progress = new Progress<int>(value =>
                     {

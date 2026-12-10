@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Data;
 using System.Text.RegularExpressions;
@@ -13,6 +13,17 @@ namespace PharmaCore
         public SuppliersForm()
         {
             InitializeComponent();
+            PageLayout.StretchColumns(dgvSuppliers);
+            PageLayout.Attach(this, page =>
+            {
+                page.Heading(label4, label5);
+                page.Group(panel1, editor =>
+                {
+                    editor.Fields(3, label1, txtSupplierName, label2, txtCompany, label3, txtSupplierPhone);
+                    editor.Row(btnSaveSupplier, btnDeleteSupplier);
+                    editor.Fill(dgvSuppliers);
+                });
+            });
             PrepareEditor();
             LoadSuppliers();
         }
@@ -46,11 +57,9 @@ namespace PharmaCore
 
         private void LoadSuppliers()
         {
-            Db.Run(() =>
+            PharmacyClient.Run(() =>
             {
-                dgvSuppliers.DataSource = Db.Table(
-                    "SELECT Id, Name, Phone, Company FROM dbo.Suppliers ORDER BY Id"
-                );
+                dgvSuppliers.DataSource = PharmacyClient.Service.Suppliers();
             });
         }
 
@@ -75,32 +84,9 @@ namespace PharmaCore
                 return;
             }
 
-            bool success = Db.Run(() =>
-            {
-                if (editingId.HasValue)
-                {
-                    Db.Change(
-                        "UPDATE dbo.Suppliers SET Name=@name, Phone=@phone, Company=@company WHERE Id=@id",
-                        Db.P("@name", SqlDbType.NVarChar, name, 100),
-                        Db.P("@phone", SqlDbType.NVarChar,
-                            string.IsNullOrWhiteSpace(phone) ? null : phone, 24),
-                        Db.P("@company", SqlDbType.NVarChar,
-                            string.IsNullOrWhiteSpace(company) ? null : company, 100),
-                        Db.P("@id", SqlDbType.Int, editingId.Value)
-                    );
-                }
-                else
-                {
-                    Db.Change(
-                        "INSERT INTO dbo.Suppliers (Name, Phone, Company) VALUES (@name, @phone, @company)",
-                        Db.P("@name", SqlDbType.NVarChar, name, 100),
-                        Db.P("@phone", SqlDbType.NVarChar,
-                            string.IsNullOrWhiteSpace(phone) ? null : phone, 24),
-                        Db.P("@company", SqlDbType.NVarChar,
-                            string.IsNullOrWhiteSpace(company) ? null : company, 100)
-                    );
-                }
-            });
+            bool success = PharmacyClient.Run(() => PharmacyClient.Service.SaveSupplier(
+                editingId, name, string.IsNullOrWhiteSpace(phone) ? null : phone,
+                string.IsNullOrWhiteSpace(company) ? null : company));
 
             if (success)
             {
@@ -136,13 +122,7 @@ namespace PharmaCore
             if (result != DialogResult.Yes)
                 return;
 
-            bool success = Db.Run(() =>
-            {
-                Db.Change(
-                    "DELETE FROM dbo.Suppliers WHERE Id=@id",
-                    Db.P("@id", SqlDbType.Int, id)
-                );
-            });
+            bool success = PharmacyClient.Run(() => PharmacyClient.Service.DeleteSupplier(id));
 
             if (success)
             {

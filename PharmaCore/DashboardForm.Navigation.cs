@@ -21,8 +21,7 @@ namespace PharmaCore
             btnBranch.FlatAppearance.BorderSize = 0;
             btnBranch.ForeColor = Color.White;
             btnBranch.Font = btnSettings.Font;
-            btnBranch.Location = new Point(btnSettings.Left,
-                                           btnSettings.Bottom + 18);
+
             pnlSidebar.Controls.Add(btnBranch);
             btnBranch.Click += async (s, e) =>
                 await NavigateAsync(btnBranch, GetBranchStock);

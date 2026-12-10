@@ -1,11 +1,9 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Data;
-using System.Linq;
-using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
-namespace PharmaCore
+namespace PharmaCore.Server
 {
     internal static class Db
     {
@@ -43,7 +41,7 @@ namespace PharmaCore
             using (var adapter = new SqlDataAdapter(cmd))
             {
                 cmd.Parameters.AddRange(args);
-                var table = new DataTable();
+                var table = new DataTable("Rows");
                 adapter.Fill(table);
                 return table;
             }
@@ -73,26 +71,5 @@ namespace PharmaCore
             }
         }
 
-        internal static bool Run(Action action)
-        {
-            try
-            {
-                action();
-                return true;
-            }
-            catch (SqlException ex)
-            {
-                string msg = ex.Number == 547
-                    ? "Related record or invalid value."
-                    : ex.Number == 2601 || ex.Number == 2627
-                        ? "Duplicate record."
-                        : "Database error " + ex.Number + ": " + ex.Message;
-                MessageBox.Show(msg, "PharmaCore");
-            }
-            catch (ConfigurationErrorsException ex) { MessageBox.Show(ex.Message); }
-            catch (ArgumentException ex) { MessageBox.Show(ex.Message); }
-            catch (InvalidOperationException ex) { MessageBox.Show(ex.Message); }
-            return false;
-        }
     }
 }

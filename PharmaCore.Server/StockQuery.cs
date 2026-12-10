@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
@@ -9,17 +9,17 @@ namespace PharmaCore.Server
 {
     internal static class StockQuery
     {
-        internal static async Task<string> ReplyAsync(string cs,
-            string request, CancellationToken token)
+        internal static bool TryParse(string request, out int id)
         {
+            id = 0;
             string[] fields = request.Split('|');
-            var culture = CultureInfo.InvariantCulture;
-            int id;
-            if (fields.Length != 2 || fields[0] != "STOCK" ||
-                !int.TryParse(fields[1], NumberStyles.None, culture,
-                              out id) || id < 1)
-                return "ERR|BAD_REQUEST";
+            return fields.Length == 2 && fields[0] == "STOCK" &&
+                int.TryParse(fields[1], NumberStyles.None, CultureInfo.InvariantCulture, out id) && id > 0;
+        }
 
+        internal static async Task<string> ReplyAsync(string cs, int id, CancellationToken token)
+        {
+            var culture = CultureInfo.InvariantCulture;
             string key = id.ToString(culture);
             using (var cn = new SqlConnection(cs))
             using (var cmd = new SqlCommand(

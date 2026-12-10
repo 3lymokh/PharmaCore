@@ -1,4 +1,3 @@
-﻿using Microsoft.Data.SqlClient;
 using System;
 using System.Data;
 using System.Linq;
@@ -21,62 +20,29 @@ namespace PharmaCore
 
     internal static class ReportService
     {
-        private const string SummarySql = @"
-DECLARE @d date = CAST(GETDATE() AS date);
-SELECT @d AS Today,
-       COUNT(CASE WHEN ExpiryDate < @d THEN 1 END) AS Expired,
-       COUNT(CASE WHEN Quantity <= 10 THEN 1 END) AS LowStock,
-       COUNT(CASE WHEN ExpiryDate BETWEEN @d AND DATEADD(day, 30, @d) THEN 1 END) AS ExpiringSoon
-FROM dbo.Medicines";
-
-        private const string SalesSql = @"
-SELECT Id AS ID, SaleDate AS [DATE], Total AS TOTAL
-FROM dbo.SaleTotals
-ORDER BY SaleDate DESC, Id DESC";
-
-        private const string ExpirySql = @"
-SELECT Name AS NAME, Quantity AS QUANTITY,
-       ExpiryDate AS [EXPIRY DATE],
-       CASE WHEN ExpiryDate < @today THEN 'Expired'
-            ELSE 'Expiring Soon' END AS STATUS
-FROM dbo.Medicines
-WHERE ExpiryDate <= DATEADD(day, 30, @today)
-ORDER BY ExpiryDate, Name, Id";
-
-        private static async Task<DataTable> ReadAsync(
-            string sql, CancellationToken token, params SqlParameter[] args)
+        private static async Task<DataTable> ReadAsync(Func<DataTable> read, CancellationToken token)
         {
-            using (var cn = Db.Connection())
-            using (var cmd = new SqlCommand(sql, cn))
+            token.ThrowIfCancellationRequested();
+            var response = Task.Run(read, token);
+            var cancelled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            using (token.Register(() => cancelled.TrySetResult(true)))
             {
-                cmd.Parameters.AddRange(args);
-                await cn.OpenAsync(token).ConfigureAwait(false);
-
-                using (var r = await cmd.ExecuteReaderAsync(token).ConfigureAwait(false))
+                if (await Task.WhenAny(response, cancelled.Task).ConfigureAwait(false) != response)
                 {
-                    var table = new DataTable();
-                    for (int i = 0; i < r.FieldCount; i++)
-                    {
-                        table.Columns.Add(r.GetName(i), r.GetFieldType(i));
-                    }
-
-                    while (await r.ReadAsync(token).ConfigureAwait(false))
-                    {
-                        token.ThrowIfCancellationRequested();
-                        var values = new object[r.FieldCount];
-                        r.GetValues(values);
-                        table.Rows.Add(values);
-                    }
-
-                    return table;
+                    // The shared service channel also serves other screens. Let its read finish.
+                    _ = response.ContinueWith(t => { var error = t.Exception; },
+                        CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
+                    token.ThrowIfCancellationRequested();
                 }
+                return await response.ConfigureAwait(false);
             }
         }
 
         internal static async Task<ReportData> BuildAsync(
             IProgress<int> progress, CancellationToken token)
         {
-            var summary = await ReadAsync(SummarySql, token).ConfigureAwait(false);
+            var service = PharmacyClient.Service;
+            var summary = await ReadAsync(service.Summary, token).ConfigureAwait(false);
             var row = summary.Rows[0];
             var today = (DateTime)row["Today"];
 
@@ -87,9 +53,8 @@ ORDER BY ExpiryDate, Name, Id";
                 ExpiringSoon = (int)row["ExpiringSoon"]
             };
 
-            result.Sales = await ReadAsync(SalesSql, token).ConfigureAwait(false);
-            result.Expiring = await ReadAsync(
-                ExpirySql, token, Db.P("@today", SqlDbType.Date, today)).ConfigureAwait(false);
+            result.Sales = await ReadAsync(service.ReportSales, token).ConfigureAwait(false);
+            result.Expiring = await ReadAsync(() => service.ReportExpiring(today), token).ConfigureAwait(false);
 
             await Task.Run(() => Aggregate(result, today, progress, token), token)
                 .ConfigureAwait(false);

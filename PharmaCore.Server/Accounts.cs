@@ -2,7 +2,7 @@ using System;
 using System.Data;
 using System.Security.Cryptography;
 
-namespace PharmaCore
+namespace PharmaCore.Server
 {
     internal static class Accounts
     {

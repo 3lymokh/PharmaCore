@@ -1,4 +1,4 @@
-﻿using PharmaCore;
+using PharmaCore;
 using System;
 using System.Data;
 using System.Windows.Forms;
@@ -125,9 +125,7 @@ namespace PharmaCore
         {
             InitializeComponent();
             SetupBranchNavigation();
-            pnlOverview.AutoScroll = true;
-            pnlOverview.AutoScrollMinSize = pnlOverview.ClientSize;
-            MakeRoundedButton(pnlAdmin, 20);
+            PageLayout.FitWindow(this, 1280, 820, 600, 360);
 
             loggedInUser = username;
 
@@ -136,6 +134,7 @@ namespace PharmaCore
             lblGreeting.Text = "Welcome, " + loggedInUser;
             lblDate.Text = DateTime.Now.ToString("dddd, yyyy/MM/dd");
             SetupSidebarIcons();
+            SetupDashboardLayout();
             SetActiveButton(btnOverview);
 
             ShowOverview();
@@ -174,11 +173,9 @@ namespace PharmaCore
 
         private void RefreshOverview()
         {
-            var summary = Stock.Summary();
+            var summary = PharmacyClient.Service.Summary().Rows[0];
             var today = (DateTime)summary["Today"];
-            decimal sales = (decimal)Db.Scalar(@"SELECT COALESCE(SUM(Total), 0)
-                FROM dbo.SaleTotals WHERE SaleDate >= @today AND SaleDate < DATEADD(day, 1, @today)",
-                Db.P("@today", SqlDbType.Date, today));
+            decimal sales = PharmacyClient.Service.DailySales(today);
             LoadInventoryStatus();
             lblTotalMedicinesValue.Text = summary["Medicines"].ToString();
             lblLowStockValue.Text = summary["LowStock"].ToString();
@@ -192,7 +189,7 @@ namespace PharmaCore
             pnlChildHost.Visible = false;
             pnlOverview.Visible = true;
 
-            if (!Db.Run(RefreshOverview))
+            if (!PharmacyClient.Run(RefreshOverview))
             {
                 dgvInventory.DataSource = null;
                 lblTotalMedicinesValue.Text = lblLowStockValue.Text =
@@ -207,8 +204,6 @@ namespace PharmaCore
 
             child.TopLevel = false;
             child.FormBorderStyle = FormBorderStyle.None;
-            child.AutoScroll = true;
-            child.AutoScrollMinSize = child.ClientSize;
             child.MinimumSize = Size.Empty;
             child.Dock = DockStyle.Fill;
 
@@ -221,10 +216,7 @@ namespace PharmaCore
 
         private void LoadInventoryStatus()
         {
-            dgvInventory.DataSource = Db.Table(@"SELECT Name AS Medicine,
-                CASE WHEN Quantity = 0 THEN 'Out of Stock'
-                     WHEN Quantity <= 10 THEN 'Low Stock' ELSE 'In Stock' END AS Status
-                FROM dbo.Medicines ORDER BY Name, Id");
+            dgvInventory.DataSource = PharmacyClient.Service.Inventory();
 
             dgvInventory.ReadOnly = true;
             dgvInventory.AllowUserToAddRows = false;
@@ -323,7 +315,7 @@ namespace PharmaCore
 
         private async void btnSettings_Click(object sender, EventArgs e)
         {
-            await NavigateAsync(btnSettings, () => new SettingsForm(loggedInUser));
+            await NavigateAsync(btnSettings, () => new SettingsForm());
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
@@ -346,18 +338,50 @@ namespace PharmaCore
             DataGridViewCellEventArgs e)
         {
         }
-        private void MakeRoundedButton(Panel panel,int radius)
+        private void SetupDashboardLayout()
         {
-            GraphicsPath path = new GraphicsPath();
-            path.AddArc(0, 0, radius, radius, 180, 90);
-            path.AddArc(panel.Width - radius, 0, radius, radius, 270, 90);
-            path.AddArc(panel.Width - radius, panel.Height - radius, radius, radius, 0, 90);
-            path.AddArc(0, panel.Height - radius, radius, radius, 90, 90);
-            path.CloseAllFigures();
-            panel.Region = new Region(path);
+            Action resizeSidebar = () =>
+            {
+                int width = ClientSize.Width * 96 / DeviceDpi < 900 ? 182 : 205;
+                pnlSidebar.Width = width * DeviceDpi / 96;
+            };
+            ClientSizeChanged += (s, e) => resizeSidebar();
+            resizeSidebar();
+            lblRole.TextAlign = lblBrand.TextAlign = ContentAlignment.MiddleCenter;
+            btnBranch.TextAlign = ContentAlignment.MiddleLeft;
+            btnBranch.Padding = btnSettings.Padding;
+            PageLayout.Attach(pnlSidebar, menu =>
+            {
+                menu.Group(pnlHeader, header =>
+                {
+                    header.Block(picLogo, 50);
+                    header.Block(lblBrand);
+                    header.Block(lblRole, 30);
+                }, 0);
+                foreach (var item in new[] { btnOverview, btnMedicines, btnSales, btnCustomers,
+                    btnSuppliers, btnReports, btnSettings, btnBranch, btnLogout })
+                    menu.Block(item, 34);
+            }, padding: 6);
+
+            pnlInventoryDivider.Dock = DockStyle.None;
+            PageLayout.Attach(pnlOverview, page =>
+            {
+                page.Heading(lblPharmacyManagement, lblOverview, pnlAdmin);
+                page.Row(lblGreeting, lblDate);
+                page.Tiles(166, 82, pnlTotalMedicines, pnlLowStock, pnlExpiringSoon, pnlTodaySales);
+                PageLayout.StatCard(pnlTotalMedicines, lblTotalMedicines, lblTotalMedicinesValue);
+                PageLayout.StatCard(pnlLowStock, lblLowStock, lblLowStockValue);
+                PageLayout.StatCard(pnlExpiringSoon, lblExpiringSoon, lblExpiringSoonValue);
+                PageLayout.StatCard(pnlTodaySales, lblTodaySales, lblTodaySalesValue);
+                page.Group(pnlInventory, inventory =>
+                {
+                    inventory.Block(lblInventoryTitle);
+                    inventory.Block(pnlInventoryDivider, 2);
+                    inventory.Fill(dgvInventory);
+                });
+            });
         }
 
        
     }
 }
-

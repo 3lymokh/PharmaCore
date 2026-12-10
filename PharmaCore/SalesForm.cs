@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -21,6 +21,16 @@ namespace PharmaCore
         public SalesForm()
         {
             InitializeComponent();
+            PageLayout.StretchColumns(dgvCart);
+            var arrange = PageLayout.Attach(this, page =>
+            {
+                page.Heading(lblPharmacyManagementSales, lblSales);
+                page.Fields(2, lblMedicine, cmbMedicines, lblQuantity, nudQty);
+                page.Row(btnAddToCart, btnRemoveFromCart);
+                page.Fill(dgvCart, 140, 56);
+                page.Row(lblWordTotal, lblTotal, btnCheckout);
+            });
+            lblTotal.TextChanged += (s, e) => arrange();
             nudQty.Minimum = 1;
             nudQty.Maximum = 9999;
             dgvCart.ReadOnly = true;
@@ -35,7 +45,7 @@ namespace PharmaCore
             cmbMedicines.DataSource = null;
             cmbMedicines.DisplayMember = "Name";
             cmbMedicines.ValueMember = "Id";
-            Db.Run(() => { cmbMedicines.DataSource = Stock.Sellable(); });
+            PharmacyClient.Run(() => { cmbMedicines.DataSource = PharmacyClient.Service.Sellable(); });
         }
 
         private void RefreshCart()
@@ -97,7 +107,7 @@ namespace PharmaCore
                 UnitPrice = r.UnitPrice
             }).ToList();
             int id = 0;
-            if (Db.Run(() => { id = Checkout.Save(items); }))
+            if (PharmacyClient.Run(() => { id = PharmacyClient.Service.Checkout(items); }))
             {
                 MessageBox.Show("Sale #" + id + " saved. Total: "
                     + cart.Sum(r => r.LineTotal).ToString("C"));

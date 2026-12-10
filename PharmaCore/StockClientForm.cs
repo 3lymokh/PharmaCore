@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -31,8 +31,8 @@ namespace PharmaCore
         private Task lifetime = Task.CompletedTask;
         private bool leaving;
         private static readonly CultureInfo Numbers = CultureInfo.InvariantCulture;
-        private readonly TextBox host = new TextBox { Text = "127.0.0.1", Width = 155 };
-        private readonly NumericUpDown port = new NumericUpDown { Minimum = 1, Maximum = 65535, Value = 5050, Width = 80 };
+        private readonly TextBox host = new TextBox { Text = PharmacyClient.Host, Width = 155 };
+        private readonly NumericUpDown port = new NumericUpDown { Minimum = 1, Maximum = 65535, Value = PharmacyClient.Port("StockPort", 5050), Width = 80 };
         private readonly TextBox medicine = new TextBox { Width = 90 };
         private readonly Button connect = new Button { Text = "Connect" };
         private readonly Button disconnect = new Button { Text = "Disconnect", AutoSize = true };
@@ -45,7 +45,7 @@ namespace PharmaCore
             Text = "Branch stock";
             ClientSize = new Size(760, 430);
 
-            var top = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 88, AutoScroll = true };
+            var top = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
             top.Controls.AddRange(new Control[]
             {
                 new Label { Text = "Server", AutoSize = true }, host,
@@ -68,7 +68,7 @@ namespace PharmaCore
         {
             status.Text = state;
             host.Enabled = port.Enabled = connect.Enabled = state == "Disconnected" && !leaving;
-            disconnect.Enabled = !leaving && (state == "Connected" || state == "Connecting");
+            disconnect.Enabled = !leaving && (state == "Connected" || state == "Connecting" || state == "Awaiting approval");
             medicine.Enabled = query.Enabled = !leaving && state == "Connected";
         }
 
@@ -114,6 +114,8 @@ namespace PharmaCore
                         break;
                     }
                     AddHistory(Describe(reply));
+                    if (!s.Stop.IsCancellationRequested && !reply.StartsWith(Wire.NoticePrefix, StringComparison.Ordinal)
+                        && reply != "ERR|BUSY") Display("Connected");
                 }
             }
             catch (OperationCanceledException) when (s.Stop.IsCancellationRequested)
@@ -154,9 +156,12 @@ namespace PharmaCore
             string[] f = reply.Split('|');
             if (reply == "ERR|DB") return "Stock database unavailable";
             if (reply == "ERR|BAD_REQUEST") return "Invalid stock request";
+            if (reply == "ERR|BUSY") return "A stock request is already pending";
             int id, qty;
             if (f.Length >= 2 && int.TryParse(f[1], NumberStyles.None, Numbers, out id) && id > 0)
             {
+                if (f.Length == 2 && f[0] == "REJECTED")
+                    return "Server rejected the stock request for medicine " + id;
                 if (f.Length == 2 && f[0] == "MISSING")
                     return "Medicine " + id + " was not found";
                 if (f.Length == 3 && f[0] == "QTY" && int.TryParse(f[2], NumberStyles.None, Numbers, out qty))
@@ -184,11 +189,11 @@ namespace PharmaCore
 
         private async Task SendAsync(Session s, string message)
         {
-            query.Enabled = false;
+            Display("Awaiting approval");
             try
             {
                 await Wire.SendAsync(s.Stream, s.Gate, message, s.Stop.Token);
-                AddHistory("Sent " + message);
+                AddHistory("Requested medicine " + message.Substring(6) + " for server review");
             }
             catch (IOException ex)
             {
@@ -197,10 +202,6 @@ namespace PharmaCore
             catch (Exception ex)
             {
                 AbortSend(s, "Send failed: " + ex.Message);
-            }
-            finally
-            {
-                query.Enabled = !leaving && !s.Stop.IsCancellationRequested;
             }
         }
         private void AbortSend(Session s, string message)

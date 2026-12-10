@@ -1,16 +1,16 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Collections.Generic;
 using System.Linq;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
-namespace PharmaCore
+namespace PharmaCore.Server
 {
     internal static class Checkout
     {
         internal static int Save(List<SaleItem> items)
         {
-            if (items.Count == 0 || items.Any(i => i.Quantity <= 0))
+            if (items == null || items.Count == 0 || items.Any(i => i == null || i.Quantity <= 0))
                 throw new ArgumentException("Check the cart quantities.");
 
             using (var cn = Db.Connection())

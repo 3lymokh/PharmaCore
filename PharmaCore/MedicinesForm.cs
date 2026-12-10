@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Drawing;
 using System.Linq;
@@ -18,9 +18,15 @@ namespace PharmaCore
         public MedicinesForm()
         {
             InitializeComponent();
-            low.Location = new Point(btnSearchMedicine.Right + 12,
-                 btnSearchMedicine.Top + 6);
+            PageLayout.StretchColumns(dgvMedicines);
             Controls.Add(low);
+            PageLayout.Attach(this, page =>
+            {
+                page.Heading(label1, label2);
+                page.Row(txtSearchMedicine, btnSearchMedicine, low);
+                page.Row(btnAddMedicine, btnEditMedicine, btnDeleteMedicine);
+                page.Fill(dgvMedicines);
+            });
             low.CheckedChanged += (s, e) => LoadMedicineData();
             txtSearchMedicine.MaxLength = 100;
             dgvMedicines.DataSource = rows;
@@ -35,8 +41,8 @@ namespace PharmaCore
 
         private void LoadMedicineData()
         {
-            Db.Run(() => {
-                rows.DataSource = Stock.List(txtSearchMedicine.Text.Trim(),
+            PharmacyClient.Run(() => {
+                rows.DataSource = PharmacyClient.Service.Medicines(txtSearchMedicine.Text.Trim(),
                     low.Checked);
                 ApplyGridStyle();
                 dgvMedicines.Columns["SupplierId"].Visible = false;
@@ -52,9 +58,7 @@ namespace PharmaCore
             dgvMedicines.EnableHeadersVisualStyles = false;
             dgvMedicines.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(31, 41, 55);
             dgvMedicines.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvMedicines.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvMedicines.ColumnHeadersHeight = 36;
-            dgvMedicines.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvMedicines.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dgvMedicines.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(249, 250, 251);
 
             if (dgvMedicines.Columns.Contains("Id"))
@@ -133,7 +137,7 @@ namespace PharmaCore
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (answer == DialogResult.Yes)
             {
-                Db.Run(() => Stock.Delete(medicine));
+                PharmacyClient.Run(() => PharmacyClient.Service.DeleteMedicine((int)medicine["Id"], (byte[])medicine["Version"]));
                 LoadMedicineData();
             }
         }
