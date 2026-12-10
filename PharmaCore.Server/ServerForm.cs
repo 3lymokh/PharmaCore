@@ -2,6 +2,7 @@
 using System.Configuration;
 using System.Drawing;
 using System.Net;
+using System.Net.Sockets;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -99,6 +100,16 @@ namespace PharmaCore.Server
                 SetRunning(true);
                 lifetime = owner.RunAsync();
                 await lifetime;
+            }
+            catch (SocketException ex) when (ex.SocketErrorCode == SocketError.AddressAlreadyInUse)
+            {
+                Append("Port " + port.Value + " is already in use on " + address +
+                       ". Stop the other listener or choose another port.");
+            }
+            catch (SocketException ex)
+            {
+                Append("Cannot listen on " + address + ":" + port.Value + " (" +
+                       ex.SocketErrorCode + "): " + ex.Message);
             }
             catch (Exception ex) { Append("Server error: " + ex.Message); }
             finally

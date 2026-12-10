@@ -22,8 +22,8 @@ namespace PharmaCore
 
             internal void Abort()
             {
-                Client.Close();
                 if (!Stop.IsCancellationRequested) Stop.Cancel();
+                Client.Close();
             }
         }
 
@@ -116,6 +116,19 @@ namespace PharmaCore
                     AddHistory(Describe(reply));
                 }
             }
+            catch (OperationCanceledException) when (s.Stop.IsCancellationRequested)
+            {
+                AddHistory("Connection cancelled");
+            }
+            catch (SocketException ex) when (!s.Stop.IsCancellationRequested)
+            {
+                AddHistory("Connection to " + address + ":" + p + " failed (" +
+                    ex.SocketErrorCode + "): " + ex.Message);
+            }
+            catch (IOException ex) when (!s.Stop.IsCancellationRequested)
+            {
+                AddHistory("Failed to read the server response: " + ex.GetBaseException().Message);
+            }
             catch (Exception ex)
             {
                 if (!s.Stop.IsCancellationRequested)
@@ -175,17 +188,25 @@ namespace PharmaCore
                 await Wire.SendAsync(s.Stream, s.Gate, message, s.Stop.Token);
                 AddHistory("Sent " + message);
             }
+            catch (IOException ex)
+            {
+                AbortSend(s, "Could not write request: " + ex.GetBaseException().Message);
+            }
             catch (Exception ex)
             {
-                if (!s.Stop.IsCancellationRequested)
-                    AddHistory("Send failed: " + ex.Message);
-                s.Abort();
+                AbortSend(s, "Send failed: " + ex.Message);
             }
             finally
             {
                 query.Enabled = !leaving && !s.Stop.IsCancellationRequested;
             }
         }
+        private void AbortSend(Session s, string message)
+        {
+            if (!s.Stop.IsCancellationRequested) AddHistory(message);
+            s.Abort();
+        }
+
         private async Task DisconnectAsync()
         {
             var s = current;

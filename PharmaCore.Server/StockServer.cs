@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
@@ -89,6 +90,10 @@ namespace PharmaCore.Server
                     RegisterAndStart(client);
                 }
             }
+            catch (SocketException ex) when (!stop.IsCancellationRequested)
+            {
+                log.Add("Accept failed (" + ex.SocketErrorCode + "): " + ex.Message);
+            }
             catch (Exception ex)
             {
                 if (!stop.IsCancellationRequested)
@@ -156,6 +161,10 @@ namespace PharmaCore.Server
                 }
             }
 
+            catch (IOException ex) when (!token.IsCancellationRequested)
+            {
+                log.Add("Stream error " + s.Address + ": " + ex.GetBaseException().Message);
+            }
             catch (Exception ex)
             {
                 if (!token.IsCancellationRequested)
