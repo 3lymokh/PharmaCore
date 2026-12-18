@@ -66,9 +66,15 @@
     <Compile Include="PharmacyClient.cs" />
     <Compile Include="IAsyncScreen.cs" />
     <Compile Include="ReportService.cs" Condition="Exists('ReportService.cs')" />
-    <Compile Include="ReportsForm.Work.cs" Condition="Exists('ReportsForm.Work.cs')" />
-    <Compile Include="StockClientForm.cs" Condition="Exists('StockClientForm.cs')" />
-    <Compile Include="DashboardForm.Navigation.cs" Condition="Exists('DashboardForm.Navigation.cs')" />
+    <Compile Include="ReportsForm.Work.cs" Condition="Exists('ReportsForm.Work.cs')">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StockClientForm.cs" Condition="Exists('StockClientForm.cs')">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DashboardForm.Navigation.cs" Condition="Exists('DashboardForm.Navigation.cs')">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MedicinesForm.cs">
       <SubType>Form</SubType>
     </Compile>

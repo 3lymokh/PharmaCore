@@ -16,7 +16,7 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblBrand = new System.Windows.Forms.Label();
@@ -72,6 +72,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvInventory)).BeginInit();
             this.pnlTotalMedicines.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // pnlSidebar
+            // 
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
             this.pnlSidebar.Controls.Add(this.pnlHeader);
             this.pnlSidebar.Controls.Add(this.btnOverview);
@@ -87,6 +90,9 @@
             this.pnlSidebar.Name = "pnlSidebar";
             this.pnlSidebar.Size = new System.Drawing.Size(274, 802);
             this.pnlSidebar.TabIndex = 0;
+            // 
+            // pnlHeader
+            // 
             this.pnlHeader.Controls.Add(this.lblBrand);
             this.pnlHeader.Controls.Add(this.lblRole);
             this.pnlHeader.Controls.Add(this.picLogo);
@@ -95,14 +101,20 @@
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Size = new System.Drawing.Size(274, 155);
             this.pnlHeader.TabIndex = 1;
+            // 
+            // lblBrand
+            // 
             this.lblBrand.AutoSize = true;
             this.lblBrand.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblBrand.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.lblBrand.Location = new System.Drawing.Point(37, 96);
+            this.lblBrand.Location = new System.Drawing.Point(47, 96);
             this.lblBrand.Name = "lblBrand";
-            this.lblBrand.Size = new System.Drawing.Size(181, 29);
+            this.lblBrand.Size = new System.Drawing.Size(166, 29);
             this.lblBrand.TabIndex = 1;
-            this.lblBrand.Text = "PharamaCore";
+            this.lblBrand.Text = "PharmaCore";
+            // 
+            // lblRole
+            // 
             this.lblRole.AutoSize = true;
             this.lblRole.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRole.ForeColor = System.Drawing.SystemColors.InactiveCaption;
@@ -111,6 +123,9 @@
             this.lblRole.Size = new System.Drawing.Size(215, 18);
             this.lblRole.TabIndex = 2;
             this.lblRole.Text = "Pharmacy Managment System ";
+            // 
+            // picLogo
+            // 
             this.picLogo.BackColor = System.Drawing.Color.Transparent;
             this.picLogo.Dock = System.Windows.Forms.DockStyle.Top;
             this.picLogo.Image = global::PharmaCore.Properties.Resources.photo_5778297139044749955_y;
@@ -120,6 +135,9 @@
             this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picLogo.TabIndex = 3;
             this.picLogo.TabStop = false;
+            // 
+            // btnOverview
+            // 
             this.btnOverview.AutoSize = true;
             this.btnOverview.FlatAppearance.BorderSize = 0;
             this.btnOverview.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -133,6 +151,9 @@
             this.btnOverview.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnOverview.UseVisualStyleBackColor = true;
             this.btnOverview.Click += new System.EventHandler(this.btnOverview_Click);
+            // 
+            // btnMedicines
+            // 
             this.btnMedicines.AutoSize = true;
             this.btnMedicines.FlatAppearance.BorderSize = 0;
             this.btnMedicines.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -146,6 +167,9 @@
             this.btnMedicines.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnMedicines.UseVisualStyleBackColor = true;
             this.btnMedicines.Click += new System.EventHandler(this.btnMedicines_Click);
+            // 
+            // btnSales
+            // 
             this.btnSales.AutoSize = true;
             this.btnSales.FlatAppearance.BorderSize = 0;
             this.btnSales.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -159,6 +183,9 @@
             this.btnSales.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSales.UseVisualStyleBackColor = true;
             this.btnSales.Click += new System.EventHandler(this.btnSales_Click);
+            // 
+            // btnCustomers
+            // 
             this.btnCustomers.AutoSize = true;
             this.btnCustomers.FlatAppearance.BorderSize = 0;
             this.btnCustomers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -172,6 +199,9 @@
             this.btnCustomers.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCustomers.UseVisualStyleBackColor = true;
             this.btnCustomers.Click += new System.EventHandler(this.btnCustomers_Click);
+            // 
+            // btnSuppliers
+            // 
             this.btnSuppliers.AutoSize = true;
             this.btnSuppliers.FlatAppearance.BorderSize = 0;
             this.btnSuppliers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -185,6 +215,9 @@
             this.btnSuppliers.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSuppliers.UseVisualStyleBackColor = true;
             this.btnSuppliers.Click += new System.EventHandler(this.btnSuppliers_Click);
+            // 
+            // btnReports
+            // 
             this.btnReports.AutoSize = true;
             this.btnReports.FlatAppearance.BorderSize = 0;
             this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -198,6 +231,9 @@
             this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReports.UseVisualStyleBackColor = true;
             this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
+            // 
+            // btnSettings
+            // 
             this.btnSettings.AutoSize = true;
             this.btnSettings.FlatAppearance.BorderSize = 0;
             this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -211,6 +247,9 @@
             this.btnSettings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSettings.UseVisualStyleBackColor = true;
             this.btnSettings.Click += new System.EventHandler(this.btnSettings_Click);
+            // 
+            // btnLogout
+            // 
             this.btnLogout.AutoSize = true;
             this.btnLogout.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.btnLogout.FlatAppearance.BorderSize = 0;
@@ -224,6 +263,9 @@
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = true;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
+            // pnlMainContent
+            // 
             this.pnlMainContent.Controls.Add(this.pnlOverview);
             this.pnlMainContent.Controls.Add(this.pnlChildHost);
             this.pnlMainContent.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -231,6 +273,9 @@
             this.pnlMainContent.Name = "pnlMainContent";
             this.pnlMainContent.Size = new System.Drawing.Size(1407, 802);
             this.pnlMainContent.TabIndex = 1;
+            // 
+            // pnlOverview
+            // 
             this.pnlOverview.BackColor = System.Drawing.Color.AliceBlue;
             this.pnlOverview.Controls.Add(this.pnlAdmin);
             this.pnlOverview.Controls.Add(this.lblOverview);
@@ -247,6 +292,9 @@
             this.pnlOverview.Name = "pnlOverview";
             this.pnlOverview.Size = new System.Drawing.Size(1407, 802);
             this.pnlOverview.TabIndex = 0;
+            // 
+            // pnlAdmin
+            // 
             this.pnlAdmin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlAdmin.BackColor = System.Drawing.Color.White;
             this.pnlAdmin.Controls.Add(this.lblAdmin);
@@ -254,6 +302,9 @@
             this.pnlAdmin.Name = "pnlAdmin";
             this.pnlAdmin.Size = new System.Drawing.Size(90, 40);
             this.pnlAdmin.TabIndex = 0;
+            // 
+            // lblAdmin
+            // 
             this.lblAdmin.BackColor = System.Drawing.Color.Transparent;
             this.lblAdmin.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblAdmin.Location = new System.Drawing.Point(0, 0);
@@ -262,6 +313,9 @@
             this.lblAdmin.TabIndex = 1;
             this.lblAdmin.Text = "Admin";
             this.lblAdmin.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblOverview
+            // 
             this.lblOverview.AutoSize = true;
             this.lblOverview.BackColor = System.Drawing.Color.AliceBlue;
             this.lblOverview.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -271,6 +325,9 @@
             this.lblOverview.Size = new System.Drawing.Size(167, 39);
             this.lblOverview.TabIndex = 1;
             this.lblOverview.Text = "Overview";
+            // 
+            // lblPharmacyManagement
+            // 
             this.lblPharmacyManagement.AutoSize = true;
             this.lblPharmacyManagement.BackColor = System.Drawing.Color.AliceBlue;
             this.lblPharmacyManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -281,6 +338,9 @@
             this.lblPharmacyManagement.Size = new System.Drawing.Size(239, 25);
             this.lblPharmacyManagement.TabIndex = 0;
             this.lblPharmacyManagement.Text = "Pharmacy Management";
+            // 
+            // lblDate
+            // 
             this.lblDate.AutoSize = true;
             this.lblDate.BackColor = System.Drawing.Color.AliceBlue;
             this.lblDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -290,6 +350,9 @@
             this.lblDate.Size = new System.Drawing.Size(48, 22);
             this.lblDate.TabIndex = 2;
             this.lblDate.Text = "Date";
+            // 
+            // lblGreeting
+            // 
             this.lblGreeting.AutoSize = true;
             this.lblGreeting.BackColor = System.Drawing.Color.AliceBlue;
             this.lblGreeting.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -299,6 +362,9 @@
             this.lblGreeting.Size = new System.Drawing.Size(84, 22);
             this.lblGreeting.TabIndex = 3;
             this.lblGreeting.Text = "Welcome";
+            // 
+            // pnlLowStock
+            // 
             this.pnlLowStock.BackColor = System.Drawing.Color.White;
             this.pnlLowStock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlLowStock.Controls.Add(this.pnlCardLowStock);
@@ -308,12 +374,18 @@
             this.pnlLowStock.Name = "pnlLowStock";
             this.pnlLowStock.Size = new System.Drawing.Size(315, 120);
             this.pnlLowStock.TabIndex = 13;
+            // 
+            // pnlCardLowStock
+            // 
             this.pnlCardLowStock.BackColor = System.Drawing.Color.Firebrick;
             this.pnlCardLowStock.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlCardLowStock.Location = new System.Drawing.Point(0, 0);
             this.pnlCardLowStock.Name = "pnlCardLowStock";
             this.pnlCardLowStock.Size = new System.Drawing.Size(313, 3);
             this.pnlCardLowStock.TabIndex = 14;
+            // 
+            // lblLowStockValue
+            // 
             this.lblLowStockValue.AutoSize = true;
             this.lblLowStockValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLowStockValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
@@ -322,6 +394,9 @@
             this.lblLowStockValue.Size = new System.Drawing.Size(28, 29);
             this.lblLowStockValue.TabIndex = 4;
             this.lblLowStockValue.Text = "0";
+            // 
+            // lblLowStock
+            // 
             this.lblLowStock.AutoSize = true;
             this.lblLowStock.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLowStock.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
@@ -330,6 +405,9 @@
             this.lblLowStock.Size = new System.Drawing.Size(87, 20);
             this.lblLowStock.TabIndex = 9;
             this.lblLowStock.Text = "Low Stock";
+            // 
+            // pnlExpiringSoon
+            // 
             this.pnlExpiringSoon.BackColor = System.Drawing.Color.White;
             this.pnlExpiringSoon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlExpiringSoon.Controls.Add(this.pnlCardExpiringSoon);
@@ -339,12 +417,18 @@
             this.pnlExpiringSoon.Name = "pnlExpiringSoon";
             this.pnlExpiringSoon.Size = new System.Drawing.Size(320, 120);
             this.pnlExpiringSoon.TabIndex = 0;
+            // 
+            // pnlCardExpiringSoon
+            // 
             this.pnlCardExpiringSoon.BackColor = System.Drawing.Color.Goldenrod;
             this.pnlCardExpiringSoon.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlCardExpiringSoon.Location = new System.Drawing.Point(0, 0);
             this.pnlCardExpiringSoon.Name = "pnlCardExpiringSoon";
             this.pnlCardExpiringSoon.Size = new System.Drawing.Size(318, 3);
             this.pnlCardExpiringSoon.TabIndex = 14;
+            // 
+            // lblExpiringSoon
+            // 
             this.lblExpiringSoon.AutoSize = true;
             this.lblExpiringSoon.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpiringSoon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
@@ -353,6 +437,9 @@
             this.lblExpiringSoon.Size = new System.Drawing.Size(112, 20);
             this.lblExpiringSoon.TabIndex = 10;
             this.lblExpiringSoon.Text = "Expiring Soon";
+            // 
+            // lblExpiringSoonValue
+            // 
             this.lblExpiringSoonValue.AutoSize = true;
             this.lblExpiringSoonValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpiringSoonValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
@@ -361,6 +448,9 @@
             this.lblExpiringSoonValue.Size = new System.Drawing.Size(28, 29);
             this.lblExpiringSoonValue.TabIndex = 7;
             this.lblExpiringSoonValue.Text = "0";
+            // 
+            // pnlTodaySales
+            // 
             this.pnlTodaySales.BackColor = System.Drawing.Color.White;
             this.pnlTodaySales.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlTodaySales.Controls.Add(this.pnlCardTodaySales);
@@ -370,12 +460,18 @@
             this.pnlTodaySales.Name = "pnlTodaySales";
             this.pnlTodaySales.Size = new System.Drawing.Size(307, 120);
             this.pnlTodaySales.TabIndex = 0;
+            // 
+            // pnlCardTodaySales
+            // 
             this.pnlCardTodaySales.BackColor = System.Drawing.Color.SeaGreen;
             this.pnlCardTodaySales.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlCardTodaySales.Location = new System.Drawing.Point(0, 0);
             this.pnlCardTodaySales.Name = "pnlCardTodaySales";
             this.pnlCardTodaySales.Size = new System.Drawing.Size(305, 3);
             this.pnlCardTodaySales.TabIndex = 14;
+            // 
+            // lblTodaySales
+            // 
             this.lblTodaySales.AutoSize = true;
             this.lblTodaySales.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTodaySales.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
@@ -384,6 +480,9 @@
             this.lblTodaySales.Size = new System.Drawing.Size(101, 20);
             this.lblTodaySales.TabIndex = 11;
             this.lblTodaySales.Text = "Today Sales";
+            // 
+            // lblTodaySalesValue
+            // 
             this.lblTodaySalesValue.AutoSize = true;
             this.lblTodaySalesValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTodaySalesValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
@@ -392,6 +491,9 @@
             this.lblTodaySalesValue.Size = new System.Drawing.Size(28, 29);
             this.lblTodaySalesValue.TabIndex = 6;
             this.lblTodaySalesValue.Text = "0";
+            // 
+            // pnlInventory
+            // 
             this.pnlInventory.BackColor = System.Drawing.Color.White;
             this.pnlInventory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlInventory.Controls.Add(this.dgvInventory);
@@ -403,15 +505,18 @@
             this.pnlInventory.Name = "pnlInventory";
             this.pnlInventory.Size = new System.Drawing.Size(1353, 431);
             this.pnlInventory.TabIndex = 4;
+            // 
+            // dgvInventory
+            // 
             this.dgvInventory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.BlanchedAlmond;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvInventory.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.BlanchedAlmond;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvInventory.DefaultCellStyle = dataGridViewCellStyle1;
             this.dgvInventory.Location = new System.Drawing.Point(35, 85);
             this.dgvInventory.Name = "dgvInventory";
             this.dgvInventory.RowHeadersWidth = 51;
@@ -421,12 +526,18 @@
             this.dgvInventory.Size = new System.Drawing.Size(1281, 326);
             this.dgvInventory.TabIndex = 5;
             this.dgvInventory.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvInventory_CellContentClick);
+            // 
+            // pnlInventoryDivider
+            // 
             this.pnlInventoryDivider.BackColor = System.Drawing.Color.Gainsboro;
             this.pnlInventoryDivider.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
             this.pnlInventoryDivider.Location = new System.Drawing.Point(21, 63);
             this.pnlInventoryDivider.Name = "pnlInventoryDivider";
             this.pnlInventoryDivider.Size = new System.Drawing.Size(590, 2);
             this.pnlInventoryDivider.TabIndex = 4;
+            // 
+            // lblInventoryTitle
+            // 
             this.lblInventoryTitle.AutoSize = true;
             this.lblInventoryTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInventoryTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
@@ -435,6 +546,9 @@
             this.lblInventoryTitle.Size = new System.Drawing.Size(236, 31);
             this.lblInventoryTitle.TabIndex = 4;
             this.lblInventoryTitle.Text = "Inventory Status ";
+            // 
+            // pnlTotalMedicines
+            // 
             this.pnlTotalMedicines.BackColor = System.Drawing.Color.White;
             this.pnlTotalMedicines.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlTotalMedicines.Controls.Add(this.pnlCardTotalMedicines);
@@ -444,12 +558,18 @@
             this.pnlTotalMedicines.Name = "pnlTotalMedicines";
             this.pnlTotalMedicines.Size = new System.Drawing.Size(296, 120);
             this.pnlTotalMedicines.TabIndex = 12;
+            // 
+            // pnlCardTotalMedicines
+            // 
             this.pnlCardTotalMedicines.BackColor = System.Drawing.Color.SteelBlue;
             this.pnlCardTotalMedicines.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlCardTotalMedicines.Location = new System.Drawing.Point(0, 0);
             this.pnlCardTotalMedicines.Name = "pnlCardTotalMedicines";
             this.pnlCardTotalMedicines.Size = new System.Drawing.Size(294, 3);
             this.pnlCardTotalMedicines.TabIndex = 9;
+            // 
+            // lblTotalMedicines
+            // 
             this.lblTotalMedicines.AutoSize = true;
             this.lblTotalMedicines.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalMedicines.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
@@ -458,6 +578,9 @@
             this.lblTotalMedicines.Size = new System.Drawing.Size(127, 20);
             this.lblTotalMedicines.TabIndex = 8;
             this.lblTotalMedicines.Text = "Total Medicines";
+            // 
+            // lblTotalMedicinesValue
+            // 
             this.lblTotalMedicinesValue.AutoSize = true;
             this.lblTotalMedicinesValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalMedicinesValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
@@ -466,6 +589,9 @@
             this.lblTotalMedicinesValue.Size = new System.Drawing.Size(28, 29);
             this.lblTotalMedicinesValue.TabIndex = 5;
             this.lblTotalMedicinesValue.Text = "0";
+            // 
+            // pnlChildHost
+            // 
             this.pnlChildHost.BackColor = System.Drawing.Color.AliceBlue;
             this.pnlChildHost.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlChildHost.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -476,6 +602,9 @@
             this.pnlChildHost.Size = new System.Drawing.Size(1407, 802);
             this.pnlChildHost.TabIndex = 0;
             this.pnlChildHost.Visible = false;
+            // 
+            // DashboardForm
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1681, 802);
@@ -484,7 +613,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
             this.Name = "DashboardForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "PharamaCore Dashboard";
+            this.Text = "PharmaCore Dashboard";
             this.pnlSidebar.ResumeLayout(false);
             this.pnlSidebar.PerformLayout();
             this.pnlHeader.ResumeLayout(false);
